@@ -8,8 +8,18 @@
 <main class="container">
   <h1 th:text="#{timer.title}">タイマー</h1>
 
+  <!--/* タブの切り替えは /js/timer-tabs.js（spec.md 4 章「タブ（v2）」） */-->
+  <div class="timer-tabs" role="tablist">
+    <button type="button" role="tab" id="tab-timer" aria-controls="timer" aria-selected="true">
+      <span th:text="#{timer.tab.timer}">タイマー</span>
+      <span id="tab-timer-alert" class="timer-tab-alert" th:title="#{timer.tab.alert}" hidden>●</span>
+    </button>
+    <button type="button" role="tab" id="tab-stopwatch" aria-controls="stopwatch" aria-selected="false"
+            tabindex="-1" th:text="#{timer.tab.stopwatch}">ストップウォッチ</button>
+  </div>
+
   <!--/* 時間を数える処理は /js/timer.js。JavaScript が出す文言は言語に合わせるため data-* で渡す */-->
-  <section id="timer" class="timer"
+  <section id="timer" class="timer" role="tabpanel" aria-labelledby="tab-timer"
            th:data-msg-finished="#{timer.finished}"
            th:data-msg-empty="#{timer.problem.EMPTY}"
            th:data-msg-out-of-range="#{timer.problem.OUT_OF_RANGE}">
@@ -47,9 +57,36 @@
       <button type="button" id="timer-reset" class="secondary" hidden th:text="#{timer.reset}">リセット</button>
     </div>
   </section>
+
+  <!--/* ストップウォッチ（spec.md 4 章「ストップウォッチ（v2）」）。処理は /js/stopwatch.js */-->
+  <section id="stopwatch" class="timer" role="tabpanel" aria-labelledby="tab-stopwatch" hidden>
+    <p id="stopwatch-display" class="timer-display stopwatch-display" role="timer">00:00.00</p>
+
+    <!--/* 状態によって表示するボタンが変わる（spec.md 4 章「ストップウォッチの状態と操作」） */-->
+    <div class="timer-actions">
+      <button type="button" id="stopwatch-start" th:text="#{stopwatch.start}">スタート</button>
+      <button type="button" id="stopwatch-stop" hidden th:text="#{stopwatch.stop}">ストップ</button>
+      <button type="button" id="stopwatch-resume" hidden th:text="#{stopwatch.resume}">再開</button>
+      <button type="button" id="stopwatch-lap" class="secondary" hidden th:text="#{stopwatch.lap}">ラップ</button>
+      <button type="button" id="stopwatch-reset" class="secondary" hidden th:text="#{stopwatch.reset}">リセット</button>
+    </div>
+
+    <table id="stopwatch-laps" class="stopwatch-laps" hidden>
+      <thead>
+        <tr>
+          <th scope="col" th:text="#{stopwatch.column.number}">No.</th>
+          <th scope="col" th:text="#{stopwatch.column.lap}">ラップ</th>
+          <th scope="col" th:text="#{stopwatch.column.total}">経過時間</th>
+        </tr>
+      </thead>
+      <tbody id="stopwatch-lap-rows"></tbody>
+    </table>
+  </section>
 </main>
 
 <footer th:replace="~{fragments/layout :: footer}"></footer>
 <script th:src="@{/js/timer.js}"></script>
+<script th:src="@{/js/stopwatch.js}"></script>
+<script th:src="@{/js/timer-tabs.js}"></script>
 </body>
 </html>

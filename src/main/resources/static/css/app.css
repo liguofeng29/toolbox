@@ -276,6 +276,28 @@ main { flex: 1; }
 @keyframes timer-blink { 50% { opacity: 0.2; } }
 @media (prefers-reduced-motion: reduce) { .timer-finished { animation: none; } }
 
+/* タブ（v2）。Pico CSS にタブの部品はないため、下線で選んでいる方を示す */
+.timer-tabs { display: flex; gap: 0.25rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--pico-muted-border-color); }
+.timer-tabs [role="tab"] {
+  width: auto;
+  margin: 0 0 -1px;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  background: none;
+  color: var(--pico-muted-color);
+  box-shadow: none;
+}
+.timer-tabs [role="tab"][aria-selected="true"] { border-bottom-color: var(--pico-primary); color: var(--pico-primary); font-weight: 700; }
+.timer-tab-alert { color: var(--pico-del-color); }
+
+/* ストップウォッチ（v2）。経過時間は桁が多い（最大 99:59:59.99）ので、タイマーより小さくする */
+.stopwatch-display { font-size: clamp(2.5rem, 13vw, 6rem); }
+.stopwatch-laps { max-width: 30rem; margin: 0 auto; font-variant-numeric: tabular-nums; }
+.stopwatch-laps th,
+.stopwatch-laps td { text-align: right; }
+
 /* ==========================================================================
    印刷: A4 横 1 ページに 12 か月を 4 列 × 3 行で収める
    ========================================================================== */

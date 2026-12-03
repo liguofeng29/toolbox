@@ -59,6 +59,8 @@
     stopAlarm();
     setInputSeconds(lastStartedSeconds);
     changeState('idle');
+    // タブの「●」を消すため、タブの処理（timer-tabs.js）に知らせる
+    root.dispatchEvent(new CustomEvent('timer:reset'));
   }
 
   function choosePreset(minutes) {
@@ -98,6 +100,8 @@
     if (soundCheckbox.checked) {
       startAlarm();
     }
+    // 隠れていてもわかるようにタブに「●」を付けるため、タブの処理（timer-tabs.js）に知らせる
+    root.dispatchEvent(new CustomEvent('timer:finished'));
   }
 
   // --- 入力欄 ---------------------------------------------------------------

@@ -14,8 +14,8 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 
 /**
- * タイマー画面の受け入れ条件（doc/features/timer/spec.md）。時間を数える動き（AC-03〜AC-11）はブラウザの JavaScript なので、ここでは画面の HTML
- * だけを確かめる。
+ * タイマー画面の受け入れ条件（doc/features/timer/spec.md）。時間を数える動き（AC-03〜AC-11、v2 の AC-15〜AC-21）はブラウザの JavaScript
+ * なので、ここでは画面の HTML だけを確かめる。
  */
 @WebMvcTest(TimerController.class)
 @Import(LocaleConfiguration.class)
@@ -47,6 +47,63 @@ class TimerControllerTest {
     for (int minutes : TimerController.PRESET_MINUTES) {
       assertThat(html).contains("data-minutes=\"" + minutes + "\">" + minutes + " 分</button>");
     }
+  }
+
+  @Test
+  void ac02_timerTabIsSelectedAndStopwatchPanelIsHidden() throws Exception {
+    String html = normalizeSpaces(htmlOf(get("/tools/timer")));
+
+    assertThat(html)
+        .contains("<div class=\"timer-tabs\" role=\"tablist\">")
+        .contains(
+            "<button type=\"button\" role=\"tab\" id=\"tab-timer\" aria-controls=\"timer\""
+                + " aria-selected=\"true\"> <span>タイマー</span>")
+        .contains("id=\"tab-timer-alert\" class=\"timer-tab-alert\" title=\"時間です\" hidden>●</span>")
+        .contains(
+            "<button type=\"button\" role=\"tab\" id=\"tab-stopwatch\" aria-controls=\"stopwatch\""
+                + " aria-selected=\"false\" tabindex=\"-1\">ストップウォッチ</button>")
+        .contains(
+            "<section id=\"timer\" class=\"timer\" role=\"tabpanel\" aria-labelledby=\"tab-timer\"")
+        .contains(
+            "<section id=\"stopwatch\" class=\"timer\" role=\"tabpanel\""
+                + " aria-labelledby=\"tab-stopwatch\" hidden>");
+  }
+
+  @Test
+  void ac15_stopwatchPanelShowsZeroAndStartButton() throws Exception {
+    String html = normalizeSpaces(htmlOf(get("/tools/timer")));
+
+    assertThat(html)
+        .contains(
+            "id=\"stopwatch-display\" class=\"timer-display stopwatch-display\" role=\"timer\">00:00.00</p>")
+        .contains("<button type=\"button\" id=\"stopwatch-start\">スタート</button>")
+        .contains("<button type=\"button\" id=\"stopwatch-stop\" hidden>ストップ</button>")
+        .contains("<button type=\"button\" id=\"stopwatch-resume\" hidden>再開</button>")
+        .contains("id=\"stopwatch-lap\" class=\"secondary\" hidden>ラップ</button>")
+        .contains("id=\"stopwatch-reset\" class=\"secondary\" hidden>リセット</button>")
+        .contains("<table id=\"stopwatch-laps\" class=\"stopwatch-laps\" hidden>")
+        .contains(
+            "<th scope=\"col\">No.</th> <th scope=\"col\">ラップ</th> <th scope=\"col\">経過時間</th>")
+        .contains("<script src=\"/js/stopwatch.js\"></script>")
+        .contains("<script src=\"/js/timer-tabs.js\"></script>");
+  }
+
+  @Test
+  void ac22_englishBrowserShowsEnglishStopwatch() throws Exception {
+    String html =
+        normalizeSpaces(htmlOf(get("/tools/timer").header("Accept-Language", "en-US,en;q=0.9")));
+
+    assertThat(html)
+        .contains("aria-selected=\"true\"> <span>Timer</span>")
+        .contains("title=\"Time’s up\" hidden>●</span>")
+        .contains("tabindex=\"-1\">Stopwatch</button>")
+        .contains("id=\"stopwatch-start\">Start</button>")
+        .contains("id=\"stopwatch-stop\" hidden>Stop</button>")
+        .contains("id=\"stopwatch-resume\" hidden>Resume</button>")
+        .contains("hidden>Lap</button>")
+        .contains("id=\"stopwatch-reset\" class=\"secondary\" hidden>Reset</button>")
+        .contains(
+            "<th scope=\"col\">No.</th> <th scope=\"col\">Lap</th> <th scope=\"col\">Total</th>");
   }
 
   @Test
@@ -87,5 +144,10 @@ class TimerControllerTest {
 
   private String htmlOf(MockHttpServletRequestBuilder request) throws Exception {
     return mockMvc.perform(request).andReturn().getResponse().getContentAsString();
+  }
+
+  /** Thymeleaf の出力にはテンプレートの改行が残るので、連続する空白を 1 つにする。 */
+  private static String normalizeSpaces(String html) {
+    return html.replaceAll("\\s+", " ");
   }
 }
