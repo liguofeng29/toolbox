@@ -1,0 +1,61 @@
+package com.example.toolbox.portal.presentation;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.http.MediaType;
+import org.springframework.test.web.servlet.MockMvc;
+
+/** 共通ヘッダー・フッターの受け入れ条件（doc/features/portal/spec.md AC-P01・AC-P02・AC-P06）。 */
+@SpringBootTest
+@AutoConfigureMockMvc
+class CommonLayoutTest {
+
+  @Autowired private MockMvc mockMvc;
+
+  @ParameterizedTest
+  @ValueSource(strings = {"/", "/tools/year-calendar"})
+  void acP01_acP02_acP06_everyPageHasCommonHeaderAndFooter(String path) throws Exception {
+    String html =
+        mockMvc
+            .perform(get(path))
+            .andReturn()
+            .getResponse()
+            .getContentAsString()
+            .replaceAll("\\s+", " ");
+
+    assertThat(html)
+        .contains("<header class=\"site-header no-print\">")
+        .contains("<a class=\"logo\" href=\"/\">")
+        .contains("<img class=\"logo-image\" src=\"/images/logo.png\" alt=\"\"")
+        .contains("<strong>Toolbox</strong> </a>")
+        // 出力時に Spring がバージョン付きの URL（/webjars/picocss__pico/2.1.1/...）に書き換える
+        .containsPattern("href=\"/webjars/picocss__pico/[0-9.]+/css/pico.min.css\"")
+        .contains("<footer class=\"site-footer no-print\">")
+        .contains("© 2026 Toolbox");
+  }
+
+  @Test
+  void picoCssIsServedWithoutVersionInUrl() throws Exception {
+    mockMvc
+        .perform(get("/webjars/picocss__pico/css/pico.min.css"))
+        .andExpect(status().isOk())
+        .andExpect(content().contentTypeCompatibleWith("text/css"));
+  }
+
+  @Test
+  void acP06_logoImageIsServedByApp() throws Exception {
+    mockMvc
+        .perform(get("/images/logo.png"))
+        .andExpect(status().isOk())
+        .andExpect(content().contentType(MediaType.IMAGE_PNG));
+  }
+}

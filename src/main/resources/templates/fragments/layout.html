@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light" xmlns:th="http://www.thymeleaf.org">
+<!--/* 全画面共通の部品。画面固有の内容はここに置かない（doc/features/portal/spec.md）。 */-->
+<head th:fragment="head(title)">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="|${title} - Toolbox|">Toolbox</title>
+  <!--/* 共通の見た目は Pico CSS、画面固有の見た目だけ app.css（doc/architecture.md「CSS の方針」） */-->
+  <link rel="stylesheet" th:href="@{/webjars/picocss__pico/css/pico.min.css}">
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+
+<header th:fragment="header" class="site-header no-print">
+  <nav class="container">
+    <ul>
+      <li>
+        <a class="logo" th:href="@{/}">
+          <!--/* alt を空にするのは、隣の「Toolbox」と重複して読み上げられないようにするため */-->
+          <img class="logo-image" th:src="@{/images/logo.png}" alt="" width="28" height="28">
+          <strong>Toolbox</strong>
+        </a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<footer th:fragment="footer" class="site-footer no-print">
+  <div class="container"><small>© 2026 Toolbox</small></div>
+</footer>
+
+</body>
+</html>

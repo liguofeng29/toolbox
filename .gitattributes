@@ -1,0 +1,6 @@
+/gradlew text eol=lf
+*.bat text eol=crlf
+*.jar binary
+
+# 内閣府の祝日 CSV は取得したまま（Shift_JIS・CRLF）保持する
+*.csv -text

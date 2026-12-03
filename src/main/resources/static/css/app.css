@@ -1,0 +1,207 @@
+/* ==========================================================================
+   画面固有の見た目だけを書く。ボタン・入力欄・表などの共通部品は Pico CSS に任せる
+   （doc/architecture.md「CSS の方針」）。
+   ========================================================================== */
+:root {
+  /* Pico は大きな画面ほど文字を大きくする。カレンダーを詰めて表示したいので固定する */
+  --pico-font-size: 100%;
+  --sunday: #cf222e;
+  --saturday: #0969da;
+  --holiday-bg: #ffebe9;
+  --note-bg: #fff8c5;
+  /* ヘッダー・フッターの背景（doc/features/portal/spec.md） */
+  --chrome-bg: #f1f5f9;
+  /* ホームのカードにカーソルを当てたときの背景（明るい色にする） */
+  --card-hover-bg: #eef6ff;
+}
+
+/* --- 共通レイアウト ---------------------------------------------------- */
+
+/* フッターを画面の最下部に置くため、body を縦並びにして main を伸ばす */
+body { display: flex; flex-direction: column; min-height: 100vh; }
+main { flex: 1; }
+
+.site-header {
+  border-bottom: 1px solid var(--pico-muted-border-color);
+  background: var(--chrome-bg);
+}
+.site-footer {
+  border-top: 1px solid var(--pico-muted-border-color);
+  background: var(--chrome-bg);
+  text-align: center;
+}
+.logo { display: inline-flex; align-items: center; gap: 0.5rem; }
+.logo-image { border-radius: 50%; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.print-only { display: none; }
+
+/* --- ホーム ------------------------------------------------------------ */
+
+.tool-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.tool-card { color: inherit; text-decoration: none; }
+.tool-card article { height: 100%; margin: 0; border: 1px solid transparent; }
+.tool-card:hover article {
+  border-color: var(--pico-primary-border);
+  background: var(--card-hover-bg);
+}
+.tool-card h2 { margin-bottom: 0.25rem; font-size: 1.1rem; color: inherit; }
+.tool-card p { margin: 0; font-size: 0.9rem; }
+
+/* --- 年間カレンダー: 見出し・操作欄 ---------------------------------------- */
+
+/* 今日の日付は見出しのすぐ隣に置く（右端には寄せない）。幅が足りなければ下に折り返す */
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+}
+.page-header h1 { margin: 0; font-size: 1.5rem; }
+.today-label { margin: 0; color: var(--pico-muted-color); }
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block: 1rem;
+  /* Pico のボタン・入力欄は大きめなので、操作欄だけ小さくする */
+  --pico-form-element-spacing-vertical: 0.4rem;
+  --pico-form-element-spacing-horizontal: 0.8rem;
+}
+.toolbar > *, .toolbar .year-form { width: auto; margin: 0; }
+.year-form input { width: 6.5em; }
+
+.message { color: var(--pico-del-color); }
+
+/* --- 年間カレンダー: レイアウト -------------------------------------------- */
+
+/* 左: カレンダー / 右: 祝日一覧。狭い画面では縦に並べる */
+.calendar-layout { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) {
+  .calendar-layout { grid-template-columns: minmax(0, 1fr) 230px; }
+}
+
+/* 月の並び: スマホ 1 列 / タブレット 2 列 / PC 3 列。
+   minmax(0, 1fr) にしないと、長い祝日名に押されて列が画面からはみ出す */
+.months { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 600px) { .months { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1150px) { .months { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* --- 年間カレンダー: 月の表（Pico の表スタイルを打ち消して詰める） ------------------ */
+
+.month {
+  padding: 0.75rem;
+  border: 1px solid var(--pico-muted-border-color);
+  border-radius: var(--pico-border-radius);
+  break-inside: avoid;
+}
+.month h2 { margin: 0 0 0.5rem; font-size: 1rem; text-align: center; }
+.month table { margin: 0; table-layout: fixed; text-align: center; }
+.month th, .month td { padding: 1px; border: none; background: none; }
+.month th { color: var(--pico-muted-color); font-size: 0.75rem; font-weight: 500; text-align: center; }
+.month th.sunday { color: var(--sunday); }
+.month th.saturday { color: var(--saturday); }
+.month td { height: 44px; vertical-align: top; }
+
+/* 1 日のマス: 日付の下に祝日名 */
+.day { display: flex; flex-direction: column; align-items: center; height: 100%; border-radius: 4px; }
+.day-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+.holiday-name {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 0.6rem;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.day-sunday { color: var(--sunday); }
+.day-saturday { color: var(--saturday); }
+.day-holiday { color: var(--sunday); background: var(--holiday-bg); }
+.day-holiday .day-number { font-weight: 600; }
+.day.today .day-number { background: var(--pico-contrast-background); color: var(--pico-contrast-inverse); }
+
+/* --- 年間カレンダー: 右側の祝日一覧 ---------------------------------------- */
+
+/* 右側の一覧とモーダルの両方で使う */
+.holiday-list-title { margin-bottom: 0.5rem; font-size: 1rem; }
+.calculated-note {
+  padding: 0.5rem 0.6rem;
+  border-radius: var(--pico-border-radius);
+  background: var(--note-bg);
+  font-size: 0.8rem;
+}
+
+/* 日付は右揃え・等幅数字にして、「1/1」と「11/23」でも曜日の位置を揃える */
+.holiday-table { width: auto; font-size: 0.875rem; }
+.holiday-table td { padding: 0.15rem 0; border: none; background: none; }
+.holiday-month-day,
+.holiday-table .holiday-day-of-week { color: var(--pico-muted-color); white-space: nowrap; }
+.holiday-month-day { font-variant-numeric: tabular-nums; text-align: right; }
+.holiday-table .holiday-day-of-week { padding-right: 0.5rem; }
+
+.source { color: var(--pico-muted-color); font-size: 0.8rem; }
+
+/* --- 年間カレンダー: 祝日一覧の置き場所（設計書 4 章「レイアウト」） --------------
+   PC: 右側 / タブレット: カレンダーの下 / スマホ: 画面には置かず、ボタンでモーダルを開く
+   スマホでは［印刷］ボタンも出さない（.not-phone） */
+.phone-only { display: none; }
+@media (max-width: 599px) {
+  .holiday-panel { display: none; }
+  .not-phone { display: none; }
+  .phone-only { display: inline-block; }
+}
+
+/* ==========================================================================
+   印刷: A4 横 1 ページに 12 か月を 4 列 × 3 行で収める
+   ========================================================================== */
+@media print {
+  @page { size: A4 landscape; margin: 8mm; }
+
+  body { display: block; min-height: 0; }
+  .no-print { display: none !important; }
+  .print-only { display: block; }
+  main.container { max-width: none; padding: 0; }
+
+  .page-header { margin-bottom: 2mm; }
+  .page-header h1 { font-size: 13pt; }
+
+  .calendar-layout { display: block; }
+  .months { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2mm 3mm; }
+  .month { padding: 1mm 1.5mm; border-radius: 3px; }
+  .month h2 { font-size: 9pt; margin-bottom: 0.5mm; }
+  .month th { font-size: 6.5pt; }
+  .month td { height: 7mm; padding: 0.2mm; }
+
+  .day-number { width: auto; height: auto; padding: 0 1.2mm; font-size: 7.5pt; line-height: 1.3; }
+  .holiday-name { font-size: 4.8pt; }
+
+  .calculated-note { margin: 2mm 0 0; padding: 1mm 2mm; font-size: 7pt; }
+  .source { margin: 1mm 0 0; font-size: 7pt; }
+  /* 紙ではリンクを押せないので、URL を文字で出す */
+  .source a::after { content: "（" attr(href) "）"; }
+
+  /* 背景色（祝日・今日）を印刷でも出す */
+  .day, .day-number, .calculated-note {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

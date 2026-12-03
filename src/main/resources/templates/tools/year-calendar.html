@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(title='年間カレンダー')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="container" th:with="year=${calendar.year()}, calculated=${calendar.holidays().isCalculated()}">
+
+  <!--/* 見出しと今日の日付 */-->
+  <div class="page-header">
+    <h1 th:text="|${year.value()}年|">2026年</h1>
+    <p class="today-label no-print" th:text="|今日: ${todayLabel}|">今日: 2026年12月3日（木）</p>
+  </div>
+
+  <!--/* 操作欄: 前年・年の入力・翌年・今年・印刷。無効なボタンは disabled にする */-->
+  <div class="toolbar no-print">
+    <a th:if="${year.hasPrevious()}" id="prev-year" role="button" class="outline secondary"
+       aria-label="前の年" th:href="@{/tools/year-calendar(year=${year.previous().value()})}">&lt;</a>
+    <button th:unless="${year.hasPrevious()}" id="prev-year" type="button" class="outline secondary"
+            aria-label="前の年" disabled>&lt;</button>
+
+    <form class="year-form" role="group" method="get" th:action="@{/tools/year-calendar}">
+      <input id="year-input" type="number" name="year" aria-label="年" required
+             th:min="${minYear}" th:max="${maxYear}" th:value="${year.value()}">
+      <button type="submit">表示</button>
+    </form>
+
+    <a th:if="${year.hasNext()}" id="next-year" role="button" class="outline secondary"
+       aria-label="次の年" th:href="@{/tools/year-calendar(year=${year.next().value()})}">&gt;</a>
+    <button th:unless="${year.hasNext()}" id="next-year" type="button" class="outline secondary"
+            aria-label="次の年" disabled>&gt;</button>
+
+    <a th:unless="${showingCurrentYear}" id="this-year" role="button" class="outline secondary"
+       th:href="@{/tools/year-calendar}">今年</a>
+    <button th:if="${showingCurrentYear}" id="this-year" type="button" class="outline secondary"
+            disabled>今年</button>
+
+    <button type="button" id="print-button" class="outline secondary not-phone" onclick="window.print()">印刷</button>
+
+    <!--/* スマホ幅のときだけ表示する */-->
+    <button type="button" id="open-holiday-dialog" class="phone-only"
+            onclick="document.getElementById('holiday-dialog').showModal()"
+            th:text="|祝日一覧（${#lists.size(holidayItems)}日）|">祝日一覧</button>
+  </div>
+
+  <p th:if="${message}" class="message no-print" role="alert" th:text="${message}">メッセージ</p>
+
+  <div class="calendar-layout">
+
+    <!--/* 左: 12 か月のカレンダー */-->
+    <div class="calendar-area">
+      <div class="months">
+        <section class="month" th:each="month : ${calendar.months()}">
+          <h2 th:text="|${month.month()}月|">1月</h2>
+          <table>
+            <thead>
+            <tr>
+              <th class="sunday">日</th><th>月</th><th>火</th><th>水</th><th>木</th><th>金</th><th class="saturday">土</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="week : ${month.weeks()}">
+              <td th:each="cell : ${week.cells()}">
+                <div th:if="${cell.isPresent()}" th:with="day=${cell.get()}"
+                     th:class="|day day-${#strings.toLowerCase(day.type())}${day.isToday() ? ' today' : ''}|"
+                     th:title="${day.holidayName().orElse(null)}">
+                  <span class="day-number" th:text="${day.dayOfMonth()}">1</span>
+                  <span class="holiday-name" th:if="${day.holidayName().isPresent()}"
+                        th:text="${day.holidayName().get()}">元日</span>
+                </div>
+              </td>
+            </tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+
+      <!--/* 注記と出典は画面では祝日一覧に出し、印刷時だけここに出す（設計書 4 章） */-->
+      <div class="print-only">
+        <p th:replace="~{:: calculated-note}"></p>
+        <p th:replace="~{:: holiday-source}"></p>
+      </div>
+    </div>
+
+    <!--/* 右: 祝日一覧（印刷しない）。スマホ幅では隠し、同じ中身をモーダルで出す */-->
+    <aside class="holiday-panel no-print">
+      <div th:fragment="holiday-list-content">
+        <p th:if="${calculated}" th:fragment="calculated-note" class="calculated-note"
+           th:text="|※ ${year.value()}年の祝日は内閣府の公表データにないため、「国民の祝日に関する法律」に基づいて計算した日付です。今後の法改正などにより変わる場合があります。|">
+          ※ 計算値の注記
+        </p>
+
+        <h2 class="holiday-list-title" th:text="|祝日一覧（${#lists.size(holidayItems)}日）|">祝日一覧</h2>
+        <!--/* 日付・曜日・名称を表の列にして、どの行も幅を揃える */-->
+        <table class="holiday-table">
+          <thead class="visually-hidden">
+          <tr><th>日付</th><th>曜日</th><th>名称</th></tr>
+          </thead>
+          <tbody>
+          <tr th:each="item : ${holidayItems}">
+            <td class="holiday-month-day" th:text="${item.monthDay()}">1/1</td>
+            <td class="holiday-day-of-week" th:text="${item.dayOfWeek()}">（木）</td>
+            <td class="holiday-title" th:text="${item.name()}">元日</td>
+          </tr>
+          </tbody>
+        </table>
+
+        <!--/* 出典（政府標準利用規約に基づく表示） */-->
+        <p th:fragment="holiday-source" class="source">
+          内閣府「<a href="https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html"
+                  target="_blank" rel="noopener">国民の祝日について</a>」で公開されている情報に基づく
+        </p>
+      </div>
+    </aside>
+  </div>
+
+  <!--/* スマホ幅用: 祝日一覧のモーダル（操作欄の［祝日一覧］ボタンで開く。Esc キーでも閉じる） */-->
+  <dialog id="holiday-dialog" class="no-print">
+    <article>
+      <header>
+        <button type="button" rel="prev" aria-label="閉じる"
+                onclick="this.closest('dialog').close()"></button>
+      </header>
+      <div th:replace="~{:: holiday-list-content}"></div>
+    </article>
+  </dialog>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

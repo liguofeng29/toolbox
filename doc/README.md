@@ -1,0 +1,59 @@
+# 開発ドキュメント
+
+## 体制
+| 役割 | 担当 | 責任 |
+|------|------|------|
+| プロダクトオーナー（PO） | ユーザー | 要求の提示、優先順位付け、設計書の承認、受け入れ判定 |
+| 開発メンバー | Claude | 設計書の作成、実装、テスト、受け入れ条件ごとの結果報告 |
+
+## 機能一覧と状態
+全機能の状態はこの表で管理する（状態ごとにフォルダは分けない。移動のたびに参照が壊れるため）。
+
+| 状態 | 意味 | どこにあるか |
+|------|------|--------------|
+| TODO | 要望・アイデア。まだ設計書がない | [backlog.md](backlog.md) |
+| WIP | 設計中（Draft）または実装中・受け入れ待ち（Approved） | `features/<feature>/` |
+| DONE | PO が受け入れた（Done） | `features/<feature>/` |
+
+| 機能 | 状態 | Status | 仕様 | 受け入れ確認結果 |
+|------|------|--------|------|------------------|
+| ポータル（ホーム・共通レイアウト） | DONE | Done | [spec.md](features/portal/spec.md) | [acceptance.md](features/portal/acceptance.md) |
+| 年間カレンダー | DONE | Done（v2.7） | [spec.md](features/year-calendar/spec.md) | [acceptance.md](features/year-calendar/acceptance.md) |
+
+## フォルダ構成
+```
+doc/
+├── README.md            このファイル（開発フロー・機能一覧）
+├── architecture.md      全体設計・非機能要件
+├── backlog.md           TODO: まだ設計していない要望・アイデア、定期作業
+└── features/
+    ├── _template/       新しい機能のひな形（フォルダごとコピーして使う）
+    └── <feature>/       機能ごとのフォルダ
+        ├── spec.md          仕様・受け入れ条件・決定事項ログ
+        ├── acceptance.md    受け入れ確認結果
+        └── images/          確認時のスクリーンショットなど（必要になったら作る）
+```
+
+## 開発フロー（設計書駆動）
+```mermaid
+flowchart LR
+  A[PO: 要望] --> T[backlog.md に記録]
+  T --> B[開発: 設計書 Draft]
+  B --> C{PO レビュー}
+  C -- 修正 --> B
+  C -- 承認 --> D[開発: 実装・テスト]
+  D --> E[開発: 受け入れ条件ごとに報告]
+  E --> F{PO 受け入れ}
+  F -- NG --> D
+  F -- OK --> G[Done]
+```
+
+1. **要望**: PO が作りたいもの・目的を伝える。すぐ着手しないものは `backlog.md` に記録する。
+2. **設計書（Draft）**: 開発メンバーが `features/_template/` を `features/<feature>/` にコピーし、`spec.md` を書く。受け入れ条件は検証できる形（Given / When / Then）で書く。着手した要望は `backlog.md` から消す。
+3. **レビュー → 承認**: PO が承認したら Status を `Approved` にする。
+4. **実装**: 設計書どおりに実装する。設計を変える必要が出たら、先に設計書を更新して PO に確認する。
+5. **報告**: 受け入れ条件ごとに、自動テストか手動確認かと、その結果を `acceptance.md` に記録して報告する。
+6. **受け入れ**: PO が OK を出したら Status を `Done` にし、上の機能一覧の状態を DONE にする。
+
+## その他のドキュメント
+- [architecture.md](architecture.md) — 全体設計（技術スタック・パッケージ構成・非機能要件・CSS とロギングの方針）
