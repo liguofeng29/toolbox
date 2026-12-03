@@ -5,14 +5,18 @@
 <header th:replace="~{fragments/layout :: header}"></header>
 
 <main class="container">
-  <div class="tool-grid">
-    <a class="tool-card" th:each="tool : ${tools}" th:href="@{${tool.path()}}">
-      <article>
-        <h2 th:text="${tool.name()}">ツール名</h2>
-        <p th:text="${tool.description()}">説明</p>
-      </article>
-    </a>
-  </div>
+  <!--/* ツールをカテゴリごとにまとめて並べる（doc/features/portal/spec.md v1.2） */-->
+  <section class="tool-category" th:each="group : ${toolGroups}">
+    <h2 th:text="${group.category().label()}">開発者向け</h2>
+    <div class="tool-grid">
+      <a class="tool-card" th:each="tool : ${group.tools()}" th:href="@{${tool.path()}}">
+        <article>
+          <h3 th:text="${tool.name()}">ツール名</h3>
+          <p th:text="${tool.description()}">説明</p>
+        </article>
+      </a>
+    </div>
+  </section>
 </main>
 
 <footer th:replace="~{fragments/layout :: footer}"></footer>

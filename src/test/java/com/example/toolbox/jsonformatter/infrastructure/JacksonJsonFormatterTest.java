@@ -81,11 +81,11 @@ class JacksonJsonFormatterTest {
 
     JsonSyntaxError error = syntaxError(json);
 
-    assertThat(error.line()).isEqualTo(3);
-    assertThat(error.column()).isEqualTo(17);
+    assertThat(error.position().line()).isEqualTo(3);
+    assertThat(error.position().column()).isEqualTo(17);
     assertThat(error.kind()).isEqualTo(SyntaxErrorKind.EXPECTED_COMMA_OR_OBJECT_END);
-    assertThat(error.excerpt()).isEqualTo("  \"name\": \"abc\" \"age\": 3");
-    assertThat(error.caretLine()).isEqualTo("                ^");
+    assertThat(error.position().excerpt()).isEqualTo("  \"name\": \"abc\" \"age\": 3");
+    assertThat(error.position().caretLine()).isEqualTo("                ^");
   }
 
   @ParameterizedTest
@@ -103,8 +103,8 @@ class JacksonJsonFormatterTest {
   void ac06_nonStandardSyntaxIsAnError(String json, int line, int column, SyntaxErrorKind kind) {
     JsonSyntaxError error = syntaxError(json);
 
-    assertThat(error.line()).isEqualTo(line);
-    assertThat(error.column()).isEqualTo(column);
+    assertThat(error.position().line()).isEqualTo(line);
+    assertThat(error.position().column()).isEqualTo(column);
     assertThat(error.kind()).isEqualTo(kind);
   }
 
@@ -136,7 +136,7 @@ class JacksonJsonFormatterTest {
 
     assertThat(error.kind()).isEqualTo(SyntaxErrorKind.DUPLICATE_KEY);
     assertThat(error.detail()).isEqualTo("a");
-    assertThat(error.line()).isEqualTo(1);
+    assertThat(error.position().line()).isEqualTo(1);
   }
 
   @Test

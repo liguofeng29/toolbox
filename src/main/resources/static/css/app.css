@@ -47,6 +47,14 @@ main { flex: 1; }
 
 /* --- ホーム ------------------------------------------------------------ */
 
+/* カテゴリの見出しの下にカードを並べる（v1.2）。カテゴリの間は少し空ける */
+.tool-category { margin-bottom: 2rem; }
+.tool-category h2 {
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.25rem;
+  font-size: 1.2rem;
+  border-bottom: 1px solid var(--pico-muted-border-color);
+}
 .tool-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
 .tool-card { color: inherit; text-decoration: none; }
 .tool-card article { height: 100%; margin: 0; border: 1px solid transparent; }
@@ -54,7 +62,7 @@ main { flex: 1; }
   border-color: var(--pico-primary-border);
   background: var(--card-hover-bg);
 }
-.tool-card h2 { margin-bottom: 0.25rem; font-size: 1.1rem; color: inherit; }
+.tool-card h3 { margin-bottom: 0.25rem; font-size: 1.1rem; color: inherit; }
 .tool-card p { margin: 0; font-size: 0.9rem; }
 
 /* --- 年間カレンダー: 見出し・操作欄 ---------------------------------------- */
@@ -172,25 +180,26 @@ main { flex: 1; }
   .phone-only { display: inline-block; }
 }
 
-/* --- JSON 整形（doc/features/json-formatter/spec.md） ---------------------- */
+/* --- 入力欄と結果欄のあるツールの共通部品（JSON 整形・YAML ⇔ JSON 変換） ---------- */
 
 /* PC 幅では入力欄と結果欄を左右に、900px 未満では縦に並べる */
-.json-panes { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); }
+.io-panes { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 900px) {
-  .json-panes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .io-panes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-/* JSON は折り返さず、長い行は欄の中で横にスクロールする */
-.json-panes textarea {
+/* 折り返さず、長い行は欄の中で横にスクロールする */
+.io-panes textarea {
   font-family: var(--pico-font-family-monospace);
   font-size: 0.85rem;
   white-space: pre;
   overflow-x: auto;
 }
-.json-indent label { display: inline-flex; align-items: center; margin-right: 1.5rem; }
-.json-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.json-actions button { width: auto; }
-/* コピーのアイコンは結果欄の右上に重ねる（v1.1） */
-.json-output-box { position: relative; }
+.tool-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.tool-actions button { width: auto; }
+.error-text { color: var(--pico-del-color); }
+.error-excerpt { color: var(--pico-color); overflow-x: auto; }
+/* コピーのアイコンは結果欄の右上に重ねる（fragments/copy-button.html） */
+.result-box { position: relative; }
 .copy-icon {
   position: absolute;
   top: 0.5rem;
@@ -213,8 +222,32 @@ main { flex: 1; }
   color: var(--pico-ins-color);
   background: var(--pico-background-color);
 }
-.json-invalid { color: var(--pico-del-color); }
-.json-excerpt { color: var(--pico-color); overflow-x: auto; }
+
+/* --- JSON 整形（doc/features/json-formatter/spec.md） ---------------------- */
+
+.json-indent label { display: inline-flex; align-items: center; margin-right: 1.5rem; }
+
+/* --- QR コード生成（doc/features/qr-code/spec.md） ------------------------- */
+
+.qr-size label { display: inline-flex; align-items: center; margin-right: 1.5rem; }
+#generate-button { width: auto; }
+.qr-invalid { color: var(--pico-del-color); }
+.qr-result { text-align: center; }
+/* 大（500px）を選んでも、スマホで画面幅からはみ出さないようにする */
+.qr-result img { max-width: 100%; height: auto; image-rendering: pixelated; }
+
+/* --- 正規表現テスター（doc/features/regex-tester/spec.md） ----------------- */
+
+.regex-note { color: var(--pico-muted-color); }
+.regex-pattern,
+#regex-text { font-family: var(--pico-font-family-monospace); }
+.regex-options label { display: inline-flex; align-items: center; margin-right: 1.5rem; }
+#test-button { width: auto; }
+/* 文章は折り返して表示し、一致した部分を強調する */
+.regex-highlight { white-space: pre-wrap; overflow-wrap: anywhere; }
+.regex-highlight mark { padding: 0; }
+.regex-position { white-space: nowrap; }
+.regex-group { white-space: nowrap; }
 
 /* ==========================================================================
    印刷: A4 横 1 ページに 12 か月を 4 列 × 3 行で収める

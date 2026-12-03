@@ -17,7 +17,7 @@ public class HomeController {
 
   @GetMapping("/")
   public String home(Model model) {
-    model.addAttribute("tools", toolCatalog.tools());
+    model.addAttribute("toolGroups", toolCatalog.groupedByCategory());
     return "index";
   }
 }

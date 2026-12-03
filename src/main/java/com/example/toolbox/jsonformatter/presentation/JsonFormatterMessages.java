@@ -19,7 +19,7 @@ public class JsonFormatterMessages {
 
   /** 例: 「3 行目 17 文字目」 / "Line 3, column 17" */
   public String locationOf(JsonSyntaxError error, Locale locale) {
-    return message("json.error.location", locale, error.line(), error.column());
+    return message("error.location", locale, error.position().line(), error.position().column());
   }
 
   /**

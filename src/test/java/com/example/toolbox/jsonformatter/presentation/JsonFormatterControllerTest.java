@@ -55,7 +55,7 @@ class JsonFormatterControllerTest {
         .contains("{\n    &quot;a&quot;: 1\n}</textarea>")
         // v1.1: 正しいときはメッセージを出さない
         .doesNotContain("正しい JSON です")
-        .doesNotContain("class=\"json-invalid\"");
+        .doesNotContain("class=\"error-text\"");
   }
 
   @Test
@@ -108,12 +108,14 @@ class JsonFormatterControllerTest {
     // v1.1: 結果欄と同じ箱の中に、ラベル付きのアイコンのボタンとして置く
     assertThat(html)
         .containsPattern(
-            "<div class=\"json-output-box\"> <textarea id=\"json-output\"[^>]*>.*?</textarea>"
+            "<div class=\"result-box\"> <textarea id=\"json-output\"[^>]*>.*?</textarea>"
                 + " <span id=\"copy-done\"[^>]*>[^<]*</span>"
-                + " <button type=\"button\" id=\"copy-button\" class=\"copy-icon\"")
+                + " <button type=\"button\" id=\"copy-button\" class=\"copy-icon\""
+                + " data-target=\"json-output\"")
         // onclick に「=>」が入るので、属性の間は [^>]* ではなく .*? で読み飛ばす
         .containsPattern("id=\"copy-button\".*?aria-label=\"コピー\" title=\"コピー\"")
-        .contains("navigator.clipboard.writeText(document.getElementById('json-output').value)")
+        .contains(
+            "navigator.clipboard.writeText(document.getElementById(this.dataset.target).value)")
         .contains("<svg")
         // v1.2: コピーできたら出す「コピーしました」（最初は隠しておく）
         .contains(

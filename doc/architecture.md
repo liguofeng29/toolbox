@@ -63,6 +63,16 @@ com.example.toolbox
 - `templates/fragments/layout.html` に共通の `<head>`・ヘッダー・フッターをフラグメントとして定義し、各画面は `th:replace` で取り込む。
 - 印刷時はヘッダー・フッター・操作ボタンを表示しない（`@media print`）。
 
+### ツールの共通部品
+入力欄と結果欄を持つツール（JSON 整形・YAML ⇔ JSON 変換など）は、次の部品を使う。新しいツールでも同じ見た目・動きにするため、作り直さない。
+
+| 部品 | 場所 | 内容 |
+|------|------|------|
+| 誤りの場所 | `shared.ErrorPosition` | 行・列・その行の抜粋と、位置を指す `^` の行 |
+| コピーのアイコン | `templates/fragments/copy-button.html` | 結果欄の右上のアイコンと「コピーしました」の表示。`copy('結果欄の id')` で取り込む |
+| CSS | `app.css`「入力欄と結果欄のあるツールの共通部品」 | `io-panes`（PC は左右・狭い幅は縦）、`result-box`、`tool-actions`、`error-text`、`error-excerpt` |
+| 文言 | `messages*.properties` の `common.*`・`error.location` | 「コピー」「コピーしました」「〇 行目 〇 文字目」 |
+
 ## 国際化の方針
 （2026-12-03 PO 決定。今は JSON 整形の画面だけが対象。doc/features/json-formatter/spec.md）
 
@@ -90,5 +100,5 @@ com.example.toolbox
 ## ツールを追加する手順
 1. `doc/features/<tool>/spec.md` を書いて PO の承認を得る（`doc/features/_template/` をコピーして使う）。
 2. `com.example.toolbox.<tool>` パッケージに domain / application / presentation（必要なら infrastructure）を実装する。
-3. `portal.domain.ToolCatalog` にツールを登録する（ホーム画面にカードが表示される）。
+3. `portal.domain.ToolCatalog` にツールを、カテゴリ（`ToolCategory`）を付けて登録する（ホーム画面の、そのカテゴリの見出しの下にカードが表示される）。
 4. テンプレートを `templates/tools/<tool>.html` に置く。

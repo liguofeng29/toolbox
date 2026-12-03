@@ -1,5 +1,6 @@
 package com.example.toolbox.portal.presentation;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.not;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -38,11 +39,60 @@ class HomeControllerTest {
         .andExpect(content().string(containsString("JSON 整形")));
   }
 
+  /** doc/features/qr-code/spec.md AC-01 */
+  @Test
+  void ac01_homeLinksToQrCode() throws Exception {
+    mockMvc
+        .perform(get("/"))
+        .andExpect(content().string(containsString("href=\"/tools/qr-code\"")))
+        .andExpect(content().string(containsString("QR コード生成")));
+  }
+
+  /** doc/features/yaml-json/spec.md AC-01 */
+  @Test
+  void ac01_homeLinksToYamlJson() throws Exception {
+    mockMvc
+        .perform(get("/"))
+        .andExpect(content().string(containsString("href=\"/tools/yaml-json\"")))
+        .andExpect(content().string(containsString("YAML ⇔ JSON 変換")));
+  }
+
+  /** doc/features/regex-tester/spec.md AC-01 */
+  @Test
+  void ac01_homeLinksToRegexTester() throws Exception {
+    mockMvc
+        .perform(get("/"))
+        .andExpect(content().string(containsString("href=\"/tools/regex-tester\"")))
+        .andExpect(content().string(containsString("正規表現テスター")));
+  }
+
   @Test
   void acP03_homeHasNoToolListHeading() throws Exception {
     mockMvc
         .perform(get("/"))
         .andExpect(content().string(not(containsString("ツール一覧"))))
         .andExpect(content().string(containsString("class=\"tool-card\"")));
+  }
+
+  /** v1.2: カテゴリの見出しの下に、そのカテゴリのツールだけが並ぶ。 */
+  @Test
+  void acP11_toolsAreShownUnderCategoryHeadings() throws Exception {
+    String html =
+        mockMvc
+            .perform(get("/"))
+            .andReturn()
+            .getResponse()
+            .getContentAsString()
+            .replaceAll("\\s+", " ");
+
+    assertThat(html)
+        .containsPattern(
+            "<h2>日付・暦</h2> <div class=\"tool-grid\">.*?/tools/year-calendar.*?</div> </section>"
+                + " <section class=\"tool-category\"> <h2>開発者向け</h2>")
+        .doesNotContain("<h2>文章</h2>")
+        .doesNotContain("<h2>お金・計算</h2>");
+    assertThat(html.indexOf("<h2>開発者向け</h2>"))
+        .isLessThan(html.indexOf("/tools/json-formatter"))
+        .isLessThan(html.indexOf("/tools/regex-tester"));
   }
 }

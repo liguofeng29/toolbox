@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import com.example.toolbox.jsonformatter.domain.InputProblem;
 import com.example.toolbox.jsonformatter.domain.JsonSyntaxError;
 import com.example.toolbox.jsonformatter.domain.SyntaxErrorKind;
+import com.example.toolbox.shared.ErrorPosition;
 import java.util.Locale;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
@@ -19,7 +20,7 @@ class JsonFormatterMessagesTest {
   @ParameterizedTest
   @EnumSource(SyntaxErrorKind.class)
   void everySyntaxErrorKindHasJapaneseAndEnglishText(SyntaxErrorKind kind) {
-    JsonSyntaxError error = new JsonSyntaxError(1, 1, kind, "", "");
+    JsonSyntaxError error = new JsonSyntaxError(kind, "", new ErrorPosition(1, 1, ""));
 
     String japanese = messages.descriptionOf(error, Locale.JAPANESE);
     String english = messages.descriptionOf(error, Locale.ENGLISH);
@@ -38,7 +39,8 @@ class JsonFormatterMessagesTest {
   @ParameterizedTest
   @ValueSource(ints = {3, 16_384})
   void lineAndColumnHaveNoThousandsSeparator(int line) {
-    JsonSyntaxError error = new JsonSyntaxError(line, 17, SyntaxErrorKind.UNKNOWN, "", "");
+    JsonSyntaxError error =
+        new JsonSyntaxError(SyntaxErrorKind.UNKNOWN, "", new ErrorPosition(line, 17, ""));
 
     assertThat(messages.locationOf(error, Locale.JAPANESE)).isEqualTo(line + " 行目 17 文字目");
     assertThat(messages.locationOf(error, Locale.ENGLISH))

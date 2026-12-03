@@ -26,10 +26,18 @@ dependencies {
 	// CSS フレームワーク。webjars-locator-lite により、URL にバージョンを書かずに参照できる
 	implementation 'org.webjars.npm:picocss__pico:2.1.1'
 	implementation 'org.webjars:webjars-locator-lite'
+	// QR コードの生成（doc/features/qr-code/spec.md）
+	implementation 'com.google.zxing:core:3.5.3'
+	// YAML の読み書き（doc/features/yaml-json/spec.md）。バージョンは Spring Boot の Jackson に合わせる
+	implementation 'tools.jackson.dataformat:jackson-dataformat-yaml'
+	// YAML のエイリアスを展開して読むため、直接使う（jackson-dataformat-yaml が使っているものと同じ版）
+	implementation 'org.snakeyaml:snakeyaml-engine:3.0.1'
 	developmentOnly 'org.springframework.boot:spring-boot-devtools'
 	testImplementation 'org.springframework.boot:spring-boot-starter-actuator-test'
 	testImplementation 'org.springframework.boot:spring-boot-starter-validation-test'
 	testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+	// 生成した QR コードの画像を読み取って、中身を確かめるため
+	testImplementation 'com.google.zxing:javase:3.5.3'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
