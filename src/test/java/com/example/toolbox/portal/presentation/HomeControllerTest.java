@@ -66,6 +66,17 @@ class HomeControllerTest {
         .andExpect(content().string(containsString("正規表現テスター")));
   }
 
+  /** doc/features/timer/spec.md AC-01: 「日付・暦」の下に並ぶ。 */
+  @Test
+  void ac01_homeLinksToTimerUnderDateAndCalendar() throws Exception {
+    String html = mockMvc.perform(get("/")).andReturn().getResponse().getContentAsString();
+
+    assertThat(html).contains("href=\"/tools/timer\"").contains("<h3>タイマー</h3>");
+    assertThat(html.indexOf("/tools/timer"))
+        .isGreaterThan(html.indexOf("<h2>日付・暦</h2>"))
+        .isLessThan(html.indexOf("<h2>開発者向け</h2>"));
+  }
+
   @Test
   void acP03_homeHasNoToolListHeading() throws Exception {
     mockMvc

@@ -9,6 +9,7 @@
 | ツール | URL | 概要 |
 |--------|-----|------|
 | 年間カレンダー | `/tools/year-calendar` | 1 年分のカレンダーを祝日付きで表示・印刷 |
+| タイマー | `/tools/timer` | 時間を設定して測り、0 になったら音で知らせる |
 | JSON 整形 | `/tools/json-formatter` | JSON の整形・圧縮と、文法の誤りの場所の表示 |
 | QR コード生成 | `/tools/qr-code` | URL や文章から QR コードを作り、PNG で保存 |
 | YAML ⇔ JSON 変換 | `/tools/yaml-json` | YAML と JSON の相互変換と、書き方の誤りの場所の表示 |

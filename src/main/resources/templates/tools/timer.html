@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<!--/* この画面は国際化している。文言は messages*.properties（doc/architecture.md「国際化の方針」） */-->
+<html lang="ja" th:lang="${#locale.language}" data-theme="light" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(title=#{timer.title})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="container">
+  <h1 th:text="#{timer.title}">タイマー</h1>
+
+  <!--/* 時間を数える処理は /js/timer.js。JavaScript が出す文言は言語に合わせるため data-* で渡す */-->
+  <section id="timer" class="timer"
+           th:data-msg-finished="#{timer.finished}"
+           th:data-msg-empty="#{timer.problem.EMPTY}"
+           th:data-msg-out-of-range="#{timer.problem.OUT_OF_RANGE}">
+    <p id="timer-display" class="timer-display" role="timer"
+       th:text="|${#numbers.formatInteger(initialMinutes, 2)}:00|">03:00</p>
+
+    <p id="timer-message" class="timer-message" role="status"></p>
+
+    <div class="timer-presets">
+      <button type="button" class="outline secondary" th:each="minutes : ${presetMinutes}"
+              th:data-minutes="${minutes}" th:text="#{timer.preset(${minutes})}">3 分</button>
+    </div>
+
+    <div class="timer-inputs">
+      <label><span th:text="#{timer.minutes}">分</span>
+        <input type="number" id="timer-minutes" min="0" th:max="${maxMinutes}" step="1"
+               inputmode="numeric" th:value="${initialMinutes}">
+      </label>
+      <label><span th:text="#{timer.seconds}">秒</span>
+        <input type="number" id="timer-seconds" min="0" th:max="${maxSeconds}" step="1"
+               inputmode="numeric" value="0">
+      </label>
+    </div>
+
+    <label class="timer-sound">
+      <input type="checkbox" id="timer-sound" role="switch" checked>
+      <span th:text="#{timer.sound}">音を鳴らす</span>
+    </label>
+
+    <!--/* 状態によって表示するボタンが変わる（spec.md 4 章「状態と操作」） */-->
+    <div class="timer-actions">
+      <button type="button" id="timer-start" th:text="#{timer.start}">スタート</button>
+      <button type="button" id="timer-pause" hidden th:text="#{timer.pause}">一時停止</button>
+      <button type="button" id="timer-resume" hidden th:text="#{timer.resume}">再開</button>
+      <button type="button" id="timer-reset" class="secondary" hidden th:text="#{timer.reset}">リセット</button>
+    </div>
+  </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script th:src="@{/js/timer.js}"></script>
+</body>
+</html>

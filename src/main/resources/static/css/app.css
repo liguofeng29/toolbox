@@ -249,6 +249,30 @@ main { flex: 1; }
 .regex-position { white-space: nowrap; }
 .regex-group { white-space: nowrap; }
 
+/* --- タイマー（doc/features/timer/spec.md） -------------------------------- */
+
+.timer { text-align: center; }
+/* 残り時間は画面幅に合わせて大きくする（スマホでもはみ出さない） */
+.timer-display {
+  margin-bottom: 0.25rem;
+  font-size: clamp(4rem, 20vw, 9rem);
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.timer-message { min-height: 1.5em; font-weight: 700; color: var(--pico-del-color); }
+.timer-presets,
+.timer-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-bottom: 1rem; }
+.timer-presets button,
+.timer-actions button { width: auto; margin: 0; }
+.timer-inputs { display: flex; justify-content: center; gap: 1rem; }
+.timer-inputs label { width: 7rem; }
+.timer-sound { display: inline-flex; align-items: center; margin-bottom: 1rem; }
+/* 0 になったら点滅させる */
+.timer-finished { color: var(--pico-del-color); animation: timer-blink 1s step-start infinite; }
+@keyframes timer-blink { 50% { opacity: 0.2; } }
+@media (prefers-reduced-motion: reduce) { .timer-finished { animation: none; } }
+
 /* ==========================================================================
    印刷: A4 横 1 ページに 12 か月を 4 列 × 3 行で収める
    ========================================================================== */

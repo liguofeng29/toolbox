@@ -23,6 +23,7 @@
 | QR コード生成 | WIP | Approved（実装済み・受け入れ待ち） | [spec.md](features/qr-code/spec.md) | [acceptance.md](features/qr-code/acceptance.md) |
 | YAML ⇔ JSON 変換 | WIP | Approved（実装済み・受け入れ待ち） | [spec.md](features/yaml-json/spec.md) | [acceptance.md](features/yaml-json/acceptance.md) |
 | 正規表現テスター | WIP | Approved（実装済み・受け入れ待ち） | [spec.md](features/regex-tester/spec.md) | [acceptance.md](features/regex-tester/acceptance.md) |
+| タイマー | DONE | Done | [spec.md](features/timer/spec.md) | [acceptance.md](features/timer/acceptance.md) |
 
 ## フォルダ構成
 ```

@@ -21,6 +21,8 @@ public final class ToolCatalog {
                 "1 年分のカレンダーを祝日付きで表示・印刷",
                 "/tools/year-calendar"),
             new Tool(
+                ToolCategory.DATE_AND_CALENDAR, "タイマー", "時間を設定して測り、0 になったら音で知らせる", "/tools/timer"),
+            new Tool(
                 ToolCategory.DEVELOPER,
                 "JSON 整形",
                 "JSON を見やすく整形し、誤りの場所を示す",

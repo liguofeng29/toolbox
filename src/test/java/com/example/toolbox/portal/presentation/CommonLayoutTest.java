@@ -26,6 +26,7 @@ class CommonLayoutTest {
       strings = {
         "/",
         "/tools/year-calendar",
+        "/tools/timer",
         "/tools/json-formatter",
         "/tools/qr-code",
         "/tools/yaml-json",
