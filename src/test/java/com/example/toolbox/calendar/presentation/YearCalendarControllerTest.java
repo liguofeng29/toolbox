@@ -11,6 +11,7 @@ import com.example.toolbox.shared.FixedClockConfiguration;
 import java.util.regex.Pattern;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
@@ -51,7 +52,7 @@ class YearCalendarControllerTest {
   void ac02_showsCurrentYearWithoutParameter() throws Exception {
     String html = html("");
 
-    assertThat(html).contains("<h1>2026年</h1>");
+    assertThat(html).contains("<h1>2026年（令和8年）</h1>");
     assertThat(count(html, "<section class=\"month\">")).isEqualTo(12);
     assertThat(html).doesNotContain("role=\"alert\"");
   }
@@ -59,7 +60,8 @@ class YearCalendarControllerTest {
   @Test
   void ac03_showsTodayNextToHeading() throws Exception {
     assertThat(html("?year=2030"))
-        .contains("<h1>2030年</h1>" + " <p class=\"today-label no-print\">今日: 2026年12月3日（木）</p>");
+        .contains(
+            "<h1>2030年（令和12年）</h1>" + " <p class=\"today-label no-print\">今日: 2026年12月3日（木）</p>");
   }
 
   @Test
@@ -67,7 +69,7 @@ class YearCalendarControllerTest {
     String html = html("?year=2030");
 
     assertThat(html)
-        .contains("<h1>2030年</h1>")
+        .contains("<h1>2030年（令和12年）</h1>")
         .contains(
             "<form class=\"year-form\" role=\"group\" method=\"get\""
                 + " action=\"/tools/year-calendar\">")
@@ -100,7 +102,9 @@ class YearCalendarControllerTest {
   @ParameterizedTest
   @ValueSource(strings = {"1954", "2100", "abc"})
   void ac07_invalidYearFallsBackToCurrentYearWithMessage(String year) throws Exception {
-    assertThat(html("?year=" + year)).contains("<h1>2026年</h1>").contains("1955〜2099年の範囲で指定してください");
+    assertThat(html("?year=" + year))
+        .contains("<h1>2026年（令和8年）</h1>")
+        .contains("1955〜2099年の範囲で指定してください");
   }
 
   @Test
@@ -218,5 +222,18 @@ class YearCalendarControllerTest {
         .contains(
             "<button type=\"button\" id=\"print-button\" class=\"outline secondary not-phone\""
                 + " onclick=\"window.print()\">印刷</button>");
+  }
+
+  /** v2.10: 見出しに和暦を付ける。元号が変わる年は両方、1 年目は「元年」。 */
+  @ParameterizedTest
+  @CsvSource({
+    "1955, 1955年（昭和30年）",
+    "1989, 1989年（昭和64年・平成元年）",
+    "2019, 2019年（平成31年・令和元年）",
+    "2020, 2020年（令和2年）",
+    "2099, 2099年（令和81年）"
+  })
+  void ac23_headingShowsJapaneseEra(int year, String heading) throws Exception {
+    assertThat(html("?year=" + year)).contains("<h1>" + heading + "</h1>");
   }
 }

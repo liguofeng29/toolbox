@@ -8,7 +8,8 @@
 
   <!--/* 見出しと今日の日付 */-->
   <div class="page-header">
-    <h1 th:text="|${year.value()}年|">2026年</h1>
+    <!--/* 和暦は見出しの隣に括弧で付ける（spec.md v2.10「和暦」） */-->
+    <h1 th:text="|${year.value()}年（${year.japaneseEraLabel()}）|">2026年（令和8年）</h1>
     <p class="today-label no-print" th:text="|今日: ${todayLabel}|">今日: 2026年12月3日（木）</p>
   </div>
 

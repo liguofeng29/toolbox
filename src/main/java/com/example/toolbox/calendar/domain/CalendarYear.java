@@ -50,6 +50,11 @@ public record CalendarYear(int value) {
     return MIN <= value && value <= MAX;
   }
 
+  /** 和暦の表記（例: 「令和8年」、元号が変わる年は「平成31年・令和元年」）。 */
+  public String japaneseEraLabel() {
+    return JapaneseEra.labelOf(value);
+  }
+
   public boolean hasPrevious() {
     return value > MIN;
   }

@@ -13,6 +13,8 @@
   --chrome-bg: #f1f5f9;
   /* ホームのカードにカーソルを当てたときの背景（明るい色にする） */
   --card-hover-bg: #eef6ff;
+  /* 年間カレンダーの月の枠の背景（v2.8。文字が読みにくくならない薄いグレー） */
+  --month-bg: #f6f8fa;
 }
 
 /* --- 共通レイアウト ---------------------------------------------------- */
@@ -111,6 +113,7 @@ main { flex: 1; }
 .month {
   padding: 0.75rem;
   border: 1px solid var(--pico-muted-border-color);
+  background: var(--month-bg);
   border-radius: var(--pico-border-radius);
   break-inside: avoid;
 }
@@ -120,7 +123,7 @@ main { flex: 1; }
 .month th { color: var(--pico-muted-color); font-size: 0.75rem; font-weight: 500; text-align: center; }
 .month th.sunday { color: var(--sunday); }
 .month th.saturday { color: var(--saturday); }
-.month td { height: 44px; vertical-align: top; }
+.month td { height: 52px; vertical-align: top; }
 
 /* 1 日のマス: 日付の下に祝日名 */
 .day { display: flex; flex-direction: column; align-items: center; height: 100%; border-radius: 4px; }
@@ -128,10 +131,10 @@ main { flex: 1; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 24px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
-  font-size: 0.875rem;
+  font-size: 1.5rem; /* 24px（v2.9） */
   font-variant-numeric: tabular-nums;
 }
 .holiday-name {
@@ -302,8 +305,8 @@ main { flex: 1; }
   /* 紙ではリンクを押せないので、URL を文字で出す */
   .source a::after { content: "（" attr(href) "）"; }
 
-  /* 背景色（祝日・今日）を印刷でも出す */
-  .day, .day-number, .calculated-note {
+  /* 背景色（月の枠・祝日・今日）を印刷でも出す */
+  .month, .day, .day-number, .calculated-note {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
