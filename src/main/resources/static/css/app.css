@@ -15,6 +15,9 @@
   --card-hover-bg: #eef6ff;
   /* 年間カレンダーの月の枠の背景（v2.8。文字が読みにくくならない薄いグレー） */
   --month-bg: #f6f8fa;
+  /* 年間カレンダーの右側の祝日一覧の幅と、カレンダーとの間（PC 幅） */
+  --holiday-panel-width: 230px;
+  --calendar-layout-gap: 1.5rem;
 }
 
 /* --- 共通レイアウト ---------------------------------------------------- */
@@ -91,15 +94,21 @@ main { flex: 1; }
 }
 .toolbar > *, .toolbar .year-form { width: auto; margin: 0; }
 .year-form input { width: 6.5em; }
+/* 印刷は年を選ぶ操作とは別の機能なので、右端に離して置く（v2.12） */
+.toolbar #print-button { margin-left: auto; }
+/* PC 幅では右に祝日一覧があるので、［印刷］の右端をカレンダーの右端にそろえる */
+@media (min-width: 900px) {
+  .toolbar { padding-right: calc(var(--holiday-panel-width) + var(--calendar-layout-gap)); }
+}
 
 .message { color: var(--pico-del-color); }
 
 /* --- 年間カレンダー: レイアウト -------------------------------------------- */
 
 /* 左: カレンダー / 右: 祝日一覧。狭い画面では縦に並べる */
-.calendar-layout { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr); }
+.calendar-layout { display: grid; gap: var(--calendar-layout-gap); grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 900px) {
-  .calendar-layout { grid-template-columns: minmax(0, 1fr) 230px; }
+  .calendar-layout { grid-template-columns: minmax(0, 1fr) var(--holiday-panel-width); }
 }
 
 /* 月の並び: スマホ 1 列 / タブレット 2 列 / PC 3 列。
@@ -321,6 +330,8 @@ main { flex: 1; }
 
   .day-number { width: auto; height: auto; padding: 0 1.2mm; font-size: 7.5pt; line-height: 1.3; }
   .holiday-name { font-size: 4.8pt; }
+  /* 印刷した紙は今日以外の日にも使うので、今日の黒い丸は付けない（v2.11） */
+  .day.today .day-number { background: none; color: inherit; }
 
   .calculated-note { margin: 2mm 0 0; padding: 1mm 2mm; font-size: 7pt; }
   .source { margin: 1mm 0 0; font-size: 7pt; }
