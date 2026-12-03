@@ -20,3 +20,6 @@
 | AC-10 | ⏳ PO 確認待ち | 画像は `max-width: 100%` で画面幅に収める。400px・768px・1280px での表示は手動確認待ち |
 | AC-11 | ✅ 自動 | `QrCodeControllerTest.ac11_*`（英語の文言・メッセージ、`<html lang="en">`） |
 | AC-12 | ✅ 自動 | `QrCodeControllerTest.ac12_*`（日本語・フランス語で日本語表示） |
+
+## PO の受け入れ
+2026-12-03 PO が受け入れた（⏳ PO 確認待ちだった項目を含む）。
