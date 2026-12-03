@@ -1,5 +1,7 @@
 # toolbox
 
+[![build](https://github.com/liguofeng29/toolbox/actions/workflows/build.yml/badge.svg)](https://github.com/liguofeng29/toolbox/actions/workflows/build.yml)
+
 便利な Web ツールを少しずつ追加していく Web サービスです。
 **AI 駆動開発の学習**を目的に、PO（人間）と開発メンバー（Claude）の体制で、設計書駆動で開発しています。
 
@@ -29,6 +31,8 @@
 ./gradlew build           # コンパイル + テスト + 整形チェック
 ./gradlew spotlessApply   # Google Java Style に自動整形（コミット前に実行）
 ```
+
+GitHub に push すると、GitHub Actions が `./gradlew build` を実行する（[.github/workflows/build.yml](.github/workflows/build.yml)）。
 
 ## ドキュメント
 | ファイル | 内容 |
