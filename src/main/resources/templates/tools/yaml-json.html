@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<!--/* この画面は国際化している。文言は messages*.properties（doc/architecture.md「国際化の方針」） */-->
+<html lang="ja" th:lang="${#locale.language}" data-theme="light" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(title=#{yamljson.title})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="container">
+  <h1 th:text="#{yamljson.title}">YAML ⇔ JSON 変換</h1>
+
+  <form method="post" th:action="@{/tools/yaml-json}">
+    <!--/* PC 幅では入力欄と結果欄を左右に、900px 未満では縦に並べる */-->
+    <div class="io-panes">
+      <label><span th:text="#{yamljson.input}">入力</span>
+        <textarea id="yaml-json-input" name="text" rows="16" spellcheck="false"
+                  th:maxlength="${maxLength}" th:text="${text}"></textarea>
+      </label>
+      <div th:if="${result != null}">
+        <label for="yaml-json-output" th:text="#{yamljson.result}">結果</label>
+        <div class="result-box">
+          <textarea id="yaml-json-output" rows="16" spellcheck="false" readonly th:text="${result}"></textarea>
+          <th:block th:replace="~{fragments/copy-button :: copy('yaml-json-output')}"></th:block>
+        </div>
+      </div>
+    </div>
+
+    <div class="tool-actions">
+      <button type="submit" id="to-json-button" name="direction" value="YAML_TO_JSON"
+              th:text="#{yamljson.toJson}">YAML → JSON</button>
+      <button type="submit" id="to-yaml-button" name="direction" value="JSON_TO_YAML" class="secondary"
+              th:text="#{yamljson.toYaml}">JSON → YAML</button>
+    </div>
+  </form>
+
+  <p th:if="${message != null}" id="yaml-json-message" class="error-text" th:text="${message}">入力してください</p>
+
+  <div th:if="${error != null}" id="yaml-json-error" class="error-text">
+    <p><strong th:text="${errorLocation}">3 行目 5 文字目</strong>:
+      <span th:text="${errorDescription}">YAML の書き方に誤りがあります</span></p>
+    <pre class="error-excerpt" th:text="${error.position().excerpt() + '&#10;' + error.position().caretLine()}"></pre>
+    <!--/* JSON の誤りの種類は細かく出さないので、詳しく調べられる JSON 整形へ案内する */-->
+    <p th:if="${showJsonFormatterLink}"><a id="json-formatter-link" th:href="@{/tools/json-formatter}"
+          th:text="#{yamljson.jsonFormatterLink}">JSON の誤りを詳しく調べる（JSON 整形）</a></p>
+  </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
