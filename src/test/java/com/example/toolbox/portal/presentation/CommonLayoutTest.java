@@ -28,7 +28,8 @@ class CommonLayoutTest {
         "/tools/year-calendar",
         "/tools/json-formatter",
         "/tools/qr-code",
-        "/tools/yaml-json"
+        "/tools/yaml-json",
+        "/tools/regex-tester"
       })
   void acP01_acP02_acP06_acP10_everyPageHasCommonHeaderAndFooter(String path) throws Exception {
     String html =

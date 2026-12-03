@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<!--/* この画面は国際化している。文言は messages*.properties（doc/architecture.md「国際化の方針」） */-->
+<html lang="ja" th:lang="${#locale.language}" data-theme="light" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(title=#{regex.title})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="container">
+  <h1 th:text="#{regex.title}">正規表現テスター</h1>
+  <p class="regex-note"><small th:text="#{regex.note}">Java の正規表現で判定します。</small></p>
+
+  <form method="post" th:action="@{/tools/regex-tester}">
+    <label><span th:text="#{regex.pattern}">正規表現</span>
+      <input type="text" id="regex-pattern" name="pattern" class="regex-pattern" spellcheck="false"
+             autocomplete="off" th:maxlength="${maxPatternLength}" th:value="${input.pattern()}">
+    </label>
+
+    <fieldset class="regex-options">
+      <legend th:text="#{regex.options}">オプション</legend>
+      <label th:each="option : ${options}">
+        <input type="checkbox" name="options" th:value="${option.name()}" th:checked="${input.has(option)}">
+        <span th:text="#{${'regex.option.' + option.name()}}">大文字と小文字を区別しない</span>
+      </label>
+    </fieldset>
+
+    <label><span th:text="#{regex.text}">文章</span>
+      <textarea id="regex-text" name="text" rows="8" spellcheck="false"
+                th:maxlength="${maxTextLength}" th:text="${input.text()}"></textarea>
+    </label>
+
+    <button type="submit" id="test-button" th:text="#{regex.test}">テスト</button>
+  </form>
+
+  <p th:if="${message != null}" id="regex-message" class="error-text" th:text="${message}">正規表現を入力してください</p>
+
+  <div th:if="${invalidPattern != null}" id="regex-invalid" class="error-text">
+    <p th:text="${invalidPatternMessage}">正規表現の書き方に誤りがあります（5 文字目）</p>
+    <pre th:if="${invalidPattern.position().isPresent()}" class="error-excerpt"
+         th:with="position=${invalidPattern.position().get()}"
+         th:text="${position.excerpt() + '&#10;' + position.caretLine()}"></pre>
+    <p><small><span th:text="#{regex.invalid.detail}">詳細</span>: <span th:text="${invalidPattern.description()}">Unclosed group</span></small></p>
+  </div>
+
+  <section th:if="${matches != null}" id="regex-result">
+    <p id="regex-count"><strong th:text="${matchCountMessage}">2 件一致</strong>
+      <small th:if="${truncatedMessage != null}" id="regex-truncated" th:text="${truncatedMessage}">最初の 1000 件だけ表示しています</small></p>
+
+    <th:block th:unless="${matches.isEmpty()}">
+      <!--/* 一致した部分を <mark> で強調する。<pre> の中に余計な空白が入らないよう 1 行で書く */-->
+      <pre id="regex-highlight" class="regex-highlight"><th:block th:each="segment : ${segments}"><mark th:if="${segment.matched()}" th:text="${segment.text()}">一致</mark><th:block th:unless="${segment.matched()}" th:text="${segment.text()}">それ以外</th:block></th:block></pre>
+
+      <div class="overflow-auto">
+        <table id="regex-matches">
+          <thead>
+            <tr>
+              <th th:text="#{regex.column.number}">#</th>
+              <th th:text="#{regex.column.position}">位置</th>
+              <th th:text="#{regex.column.match}">一致</th>
+              <th th:text="#{regex.column.groups}">グループ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr th:each="match, stat : ${matches.shown()}">
+              <td th:text="${stat.count}">1</td>
+              <td class="regex-position" th:text="#{error.location(${match.line()}, ${match.column()})}">1 行目 1 文字目</td>
+              <td><code th:if="${!match.isEmpty()}" th:text="${match.text()}">2026-12</code><span th:if="${match.isEmpty()}" th:text="#{regex.emptyMatch}">（空）</span></td>
+              <td>
+                <div th:each="group : ${match.groups()}" class="regex-group">
+                  <span th:text="${group.label()} + ':'">1:</span>
+                  <code th:if="${group.value().isPresent()}" th:text="${group.value().get()}">2026</code>
+                  <span th:unless="${group.value().isPresent()}" th:text="#{regex.noGroupMatch}">（なし）</span>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </th:block>
+  </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
