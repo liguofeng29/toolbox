@@ -30,6 +30,8 @@ main { flex: 1; }
   background: var(--chrome-bg);
   text-align: center;
 }
+/* 免責事項（doc/features/portal/spec.md v1.1） */
+.disclaimer { margin: 0.25rem 0 0; color: var(--pico-muted-color); }
 .logo { display: inline-flex; align-items: center; gap: 0.5rem; }
 .logo-image { border-radius: 50%; }
 
@@ -169,6 +171,50 @@ main { flex: 1; }
   .not-phone { display: none; }
   .phone-only { display: inline-block; }
 }
+
+/* --- JSON 整形（doc/features/json-formatter/spec.md） ---------------------- */
+
+/* PC 幅では入力欄と結果欄を左右に、900px 未満では縦に並べる */
+.json-panes { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) {
+  .json-panes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* JSON は折り返さず、長い行は欄の中で横にスクロールする */
+.json-panes textarea {
+  font-family: var(--pico-font-family-monospace);
+  font-size: 0.85rem;
+  white-space: pre;
+  overflow-x: auto;
+}
+.json-indent label { display: inline-flex; align-items: center; margin-right: 1.5rem; }
+.json-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.json-actions button { width: auto; }
+/* コピーのアイコンは結果欄の右上に重ねる（v1.1） */
+.json-output-box { position: relative; }
+.copy-icon {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: auto;
+  padding: 0.35rem;
+  line-height: 0;
+  color: var(--pico-muted-color);
+  background: var(--pico-background-color);
+  border: 1px solid var(--pico-muted-border-color);
+}
+.copy-icon:hover { color: var(--pico-primary); border-color: var(--pico-primary-border); }
+/* 「コピーしました」はアイコンの左に出す（v1.2） */
+.copy-done {
+  position: absolute;
+  top: 0.75rem;
+  right: 3rem;
+  padding: 0 0.5rem;
+  font-size: 0.8rem;
+  color: var(--pico-ins-color);
+  background: var(--pico-background-color);
+}
+.json-invalid { color: var(--pico-del-color); }
+.json-excerpt { color: var(--pico-color); overflow-x: auto; }
 
 /* ==========================================================================
    印刷: A4 横 1 ページに 12 か月を 4 列 × 3 行で収める

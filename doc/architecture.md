@@ -12,7 +12,7 @@
 | 整形 | Spotless + google-java-format |
 | テスト | JUnit 5 / AssertJ / MockMvc |
 
-方針: 単一の Spring Boot プロジェクトで、フロントエンドのビルド工程を持たない。JavaScript は必要になるまで使わない。使う場合も、HTML 標準の機能を呼ぶ 1 行程度（例: `window.print()`、`<dialog>` の `showModal()`）にとどめ、`onclick` 属性に書く。
+方針: 単一の Spring Boot プロジェクトで、フロントエンドのビルド工程を持たない。JavaScript は必要になるまで使わない。使う場合も、ブラウザ標準の機能を呼ぶ短い処理（例: `window.print()`、`<dialog>` の `showModal()`、クリップボードへのコピーと「コピーしました」の表示）にとどめ、`onclick` 属性に書く。
 
 ### CSS の方針（Pico CSS）
 - ボタン・入力欄・表・ヘッダー・カードなどの共通の見た目は **Pico CSS に任せ、自前で書かない**。素の HTML 要素（`<button>`・`<article>`・`<nav>`・`role="group"` など）を使えば Pico が整える。
@@ -62,6 +62,15 @@ com.example.toolbox
 仕様と受け入れ条件は [features/portal/spec.md](features/portal/spec.md) を参照。
 - `templates/fragments/layout.html` に共通の `<head>`・ヘッダー・フッターをフラグメントとして定義し、各画面は `th:replace` で取り込む。
 - 印刷時はヘッダー・フッター・操作ボタンを表示しない（`@media print`）。
+
+## 国際化の方針
+（2026-12-03 PO 決定。今は JSON 整形の画面だけが対象。doc/features/json-formatter/spec.md）
+
+- 文言は Spring の `MessageSource` で、言語ごとのファイルに置く: `src/main/resources/messages.properties`（日本語・既定）、`messages_en.properties`（英語）。キーは `<ツール>.<項目>`（例: `json.title`）。
+- テンプレートでは `#{キー}` で参照する。`<html lang>` も表示している言語にする。
+- 言語はブラウザの言語設定（`Accept-Language`）だけで決める（`AcceptHeaderLocaleResolver`。対応する言語は `ja`・`en`、既定は `ja`）。
+- domain は表示用の文言を持たない。メッセージは種類（enum）で返し、presentation で言語に合わせた文言に変える。
+- 国際化していない画面は、今までどおり日本語をテンプレートに直接書いてよい。
 
 ## ロギング方針
 （2026-12-03 PO 決定: ロギング実装は Log4j2 ではなく Spring Boot 標準の Logback を使う。理由: 追加設定が不要で、この規模では Log4j2 の性能面の利点が効かない。SLF4J で書くため、後から差し替えられる）

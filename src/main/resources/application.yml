@@ -1,6 +1,9 @@
 spring:
   application:
     name: toolbox
+  messages:
+    # 対応していない言語のときは、サーバーの言語ではなく messages.properties（日本語）を使う
+    fallback-to-system-locale: false
 
 server:
   port: 8080

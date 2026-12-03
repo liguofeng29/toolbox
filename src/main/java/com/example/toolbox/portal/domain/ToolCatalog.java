@@ -13,7 +13,9 @@ public final class ToolCatalog {
 
   public static ToolCatalog standard() {
     return new ToolCatalog(
-        List.of(new Tool("年間カレンダー", "1 年分のカレンダーを祝日付きで表示・印刷", "/tools/year-calendar")));
+        List.of(
+            new Tool("年間カレンダー", "1 年分のカレンダーを祝日付きで表示・印刷", "/tools/year-calendar"),
+            new Tool("JSON 整形", "JSON を見やすく整形し、誤りの場所を示す", "/tools/json-formatter")));
   }
 
   public List<Tool> tools() {

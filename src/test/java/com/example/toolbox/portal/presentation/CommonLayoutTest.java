@@ -14,7 +14,7 @@ import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 
-/** 共通ヘッダー・フッターの受け入れ条件（doc/features/portal/spec.md AC-P01・AC-P02・AC-P06）。 */
+/** 共通ヘッダー・フッターの受け入れ条件（doc/features/portal/spec.md AC-P01・AC-P02・AC-P06・AC-P10）。 */
 @SpringBootTest
 @AutoConfigureMockMvc
 class CommonLayoutTest {
@@ -22,8 +22,8 @@ class CommonLayoutTest {
   @Autowired private MockMvc mockMvc;
 
   @ParameterizedTest
-  @ValueSource(strings = {"/", "/tools/year-calendar"})
-  void acP01_acP02_acP06_everyPageHasCommonHeaderAndFooter(String path) throws Exception {
+  @ValueSource(strings = {"/", "/tools/year-calendar", "/tools/json-formatter"})
+  void acP01_acP02_acP06_acP10_everyPageHasCommonHeaderAndFooter(String path) throws Exception {
     String html =
         mockMvc
             .perform(get(path))
@@ -40,7 +40,9 @@ class CommonLayoutTest {
         // 出力時に Spring がバージョン付きの URL（/webjars/picocss__pico/2.1.1/...）に書き換える
         .containsPattern("href=\"/webjars/picocss__pico/[0-9.]+/css/pico.min.css\"")
         .contains("<footer class=\"site-footer no-print\">")
-        .contains("© 2026 Toolbox");
+        .contains("© 2026 Toolbox")
+        // AC-P10（v1.1）: 免責事項
+        .contains("本サービスの利用により生じたいかなる損害についても、運営者は一切の責任を負いません。");
   }
 
   @Test

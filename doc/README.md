@@ -11,14 +11,15 @@
 
 | 状態 | 意味 | どこにあるか |
 |------|------|--------------|
-| TODO | 要望・アイデア。まだ設計書がない | [backlog.md](backlog.md) |
+| TODO | 要望・アイデア。まだ設計書がない（新規・エンハンス・バグ） | [backlog.md](backlog.md) |
 | WIP | 設計中（Draft）または実装中・受け入れ待ち（Approved） | `features/<feature>/` |
 | DONE | PO が受け入れた（Done） | `features/<feature>/` |
 
 | 機能 | 状態 | Status | 仕様 | 受け入れ確認結果 |
 |------|------|--------|------|------------------|
-| ポータル（ホーム・共通レイアウト） | DONE | Done | [spec.md](features/portal/spec.md) | [acceptance.md](features/portal/acceptance.md) |
+| ポータル（ホーム・共通レイアウト） | DONE | Done（v1.1） | [spec.md](features/portal/spec.md) | [acceptance.md](features/portal/acceptance.md) |
 | 年間カレンダー | DONE | Done（v2.7） | [spec.md](features/year-calendar/spec.md) | [acceptance.md](features/year-calendar/acceptance.md) |
+| JSON 整形 | DONE | Done（v2） | [spec.md](features/json-formatter/spec.md) | [acceptance.md](features/json-formatter/acceptance.md) |
 
 ## フォルダ構成
 ```
@@ -48,7 +49,7 @@ flowchart LR
   F -- OK --> G[Done]
 ```
 
-1. **要望**: PO が作りたいもの・目的を伝える。すぐ着手しないものは `backlog.md` に記録する。
+1. **要望**: PO が作りたいもの・目的を伝える。すぐ着手しないものは `backlog.md` に、カテゴリ・機能・種類（新規 / エンハンス / バグ）を付けて記録する。新規は `/add-feature`、エンハンス・バグは `/fix-feature` で着手する。
 2. **設計書（Draft）**: 開発メンバーが `features/_template/` を `features/<feature>/` にコピーし、`spec.md` を書く。受け入れ条件は検証できる形（Given / When / Then）で書く。着手した要望は `backlog.md` から消す。
 3. **レビュー → 承認**: PO が承認したら Status を `Approved` にする。
 4. **実装**: 設計書どおりに実装する。設計を変える必要が出たら、先に設計書を更新して PO に確認する。

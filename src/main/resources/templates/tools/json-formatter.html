@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!--/* この画面は国際化している。文言は messages*.properties（doc/architecture.md「国際化の方針」） */-->
+<html lang="ja" th:lang="${#locale.language}" data-theme="light" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(title=#{json.title})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="container">
+  <h1 th:text="#{json.title}">JSON 整形</h1>
+
+  <form method="post" th:action="@{/tools/json-formatter}">
+    <!--/* PC 幅では入力欄と結果欄を左右に、900px 未満では縦に並べる */-->
+    <div class="json-panes">
+      <label><span th:text="#{json.input}">入力</span>
+        <textarea id="json-input" name="json" rows="16" spellcheck="false"
+                  th:maxlength="${maxLength}" th:text="${input}"></textarea>
+      </label>
+      <div th:if="${formatted != null}">
+        <label for="json-output" th:text="#{json.result}">結果</label>
+        <!--/* コピーのアイコンは結果欄の右上に重ねる。コピーできたら「コピーしました」を 2 秒出す */-->
+        <div class="json-output-box">
+          <textarea id="json-output" rows="16" spellcheck="false" readonly th:text="${formatted}"></textarea>
+          <span id="copy-done" class="copy-done" role="status" hidden th:text="#{json.copied}">コピーしました</span>
+          <button type="button" id="copy-button" class="copy-icon"
+                  th:attr="aria-label=#{json.copy},title=#{json.copy}"
+                  onclick="navigator.clipboard.writeText(document.getElementById('json-output').value).then(() => { const done = document.getElementById('copy-done'); done.hidden = false; setTimeout(() => done.hidden = true, 2000); })">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none"
+                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="12" height="12" rx="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <fieldset class="json-indent">
+      <legend th:text="#{json.indent}">インデント</legend>
+      <label th:each="indent : ${indents}">
+        <input type="radio" name="indent" th:value="${indent.formValue()}"
+               th:checked="${indent == selectedIndent}">
+        <span th:text="#{${'json.indent.' + indent.formValue()}}">4</span>
+      </label>
+    </fieldset>
+
+    <div class="json-actions">
+      <button type="submit" id="format-button" name="style" value="PRETTY" th:text="#{json.format}">整形</button>
+      <button type="submit" id="compact-button" name="style" value="COMPACT" class="secondary"
+              th:text="#{json.compact}">圧縮</button>
+    </div>
+  </form>
+
+  <p th:if="${message != null}" id="json-message" class="json-invalid" th:text="${message}">JSON を入力してください</p>
+
+  <div th:if="${syntaxError != null}" id="json-error" class="json-invalid">
+    <p><strong th:text="${errorLocation}">3 行目 17 文字目</strong>:
+      <span th:text="${errorDescription}">"," または "}" が必要です</span></p>
+    <pre class="json-excerpt" th:text="${syntaxError.excerpt() + '&#10;' + syntaxError.caretLine()}"></pre>
+  </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

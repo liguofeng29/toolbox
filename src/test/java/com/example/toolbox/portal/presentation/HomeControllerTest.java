@@ -29,6 +29,15 @@ class HomeControllerTest {
         .andExpect(content().string(containsString("年間カレンダー")));
   }
 
+  /** doc/features/json-formatter/spec.md AC-01 */
+  @Test
+  void ac01_homeLinksToJsonFormatter() throws Exception {
+    mockMvc
+        .perform(get("/"))
+        .andExpect(content().string(containsString("href=\"/tools/json-formatter\"")))
+        .andExpect(content().string(containsString("JSON 整形")));
+  }
+
   @Test
   void acP03_homeHasNoToolListHeading() throws Exception {
     mockMvc
