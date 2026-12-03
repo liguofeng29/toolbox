@@ -22,7 +22,7 @@ class CommonLayoutTest {
   @Autowired private MockMvc mockMvc;
 
   @ParameterizedTest
-  @ValueSource(strings = {"/", "/tools/year-calendar", "/tools/json-formatter"})
+  @ValueSource(strings = {"/", "/tools/year-calendar", "/tools/json-formatter", "/tools/qr-code"})
   void acP01_acP02_acP06_acP10_everyPageHasCommonHeaderAndFooter(String path) throws Exception {
     String html =
         mockMvc

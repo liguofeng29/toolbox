@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!--/* この画面は国際化している。文言は messages*.properties（doc/architecture.md「国際化の方針」） */-->
+<html lang="ja" th:lang="${#locale.language}" data-theme="light" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(title=#{qr.title})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="container">
+  <h1 th:text="#{qr.title}">QR コード生成</h1>
+
+  <!--/* 内容が URL に残らないよう POST で送る（doc/features/qr-code/spec.md） */-->
+  <form method="post" th:action="@{/tools/qr-code}">
+    <label><span th:text="#{qr.content}">内容</span>
+      <textarea id="qr-content" name="content" rows="4"
+                th:maxlength="${maxLength}" th:text="${content}"></textarea>
+    </label>
+
+    <fieldset class="qr-size">
+      <legend th:text="#{qr.size}">大きさ</legend>
+      <label th:each="size : ${sizes}">
+        <input type="radio" name="size" th:value="${size.formValue()}"
+               th:checked="${size == selectedSize}">
+        <span th:text="#{${'qr.size.' + size.formValue()}}">中</span>
+      </label>
+    </fieldset>
+
+    <button type="submit" id="generate-button" th:text="#{qr.generate}">生成</button>
+  </form>
+
+  <p th:if="${message != null}" id="qr-message" class="qr-invalid" th:text="${message}">内容を入力してください</p>
+
+  <!--/* 画像は data: URL で埋め込む。代替テキストに内容を入れて、読み上げで分かるようにする */-->
+  <div th:if="${imageDataUrl != null}" id="qr-result" class="qr-result">
+    <img id="qr-image" th:src="${imageDataUrl}" th:alt="${content}"
+         th:width="${imagePixels}" th:height="${imagePixels}">
+    <p><a id="download-link" role="button" class="outline" download="qrcode.png"
+          th:href="${imageDataUrl}" th:text="#{qr.download}">PNG をダウンロード</a></p>
+  </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
