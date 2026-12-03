@@ -18,7 +18,6 @@
 | フレームワーク | Spring Boot 4.2（Spring MVC） |
 | 画面 | Thymeleaf（サーバーサイドレンダリング）＋ Pico CSS |
 | ビルド | Gradle（wrapper 同梱） |
-| 整形 | Spotless + google-java-format（Google Java Style） |
 | テスト | JUnit 5 / AssertJ / MockMvc |
 
 詳しくは [doc/architecture.md](doc/architecture.md) を参照してください。
