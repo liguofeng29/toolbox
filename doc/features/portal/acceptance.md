@@ -41,3 +41,22 @@ v1.1（フッターの免責事項）を PO が確認し、文言・見た目と
 
 ## PO 受け入れ（v1.2、2026-12-03）
 ⏳ PO 確認待ちだった項目（AC-P12 の 400px・768px・1280px での見た目を含む）を含め、PO が v1.2 を受け入れ OK とした。
+
+## v1.3 追加分（2026-12-04）
+`./gradlew spotlessApply build` 成功（テスト 306 件、失敗 0 件）。
+
+| ID | 結果 | 確認内容 |
+|----|------|----------|
+| AC-P13 | ✅ 自動 | `CommonLayoutTest.acP01_acP02_acP06_acP10_acP13_*`（全画面のフッターに `/licenses` へのリンク。`/licenses` 自体も対象に追加） |
+| AC-P14 | ✅ 自動 | `LicensesControllerTest.acP14_pageHasHeadingDescriptionAndTwoTables` |
+| AC-P15 | ✅ 自動 | `LicensesControllerTest.acP15_*`（Spring Boot・OpenHTMLtoPDF・Logback・Noto Sans JP・Pico CSS とライセンス、JUnit・DevTools がない、表の分け方と名前順） |
+| AC-P16 | ✅ 自動 ＋ ✅ 開発確認 | `ThirdPartyLicenseListTest.acP16_*`（Gradle が渡す本番の jar の一覧と CSV を突き合わせる。31 プロジェクト）。一時的に CSV から ZXing を消す・使っていない行を足すと、それぞれのテストが失敗することを確かめた（確認後、CSV は元に戻した） |
+| AC-P11 | ✅ 自動 | 「文章」カテゴリ（Markdown の変換）の追加に合わせて、`HomeControllerTest`・`ToolCatalogTest` を更新済み |
+| AC-P17 | ✅ 開発確認 ＋ ⏳ PO 確認待ち | ヘッドレス Chrome で幅 500px・1280px を確認した。ページ全体に横スクロールは出ない。400px は PO に確認してほしい |
+
+PO の指摘で用途の列を外した（設計書・CSV・画面・テストを更新）。`./gradlew spotlessApply build` 成功（テスト 306 件、失敗 0 件）。AC-P14 は「用途の列がない」形で `LicensesControllerTest` を更新済み。
+
+PO の指示で、ライセンスの種類を SPDX の全文のページへのリンクにした（`OR`・`WITH` はリンクにしない）。Jakarta Annotations の表記は、SPDX の正式な形 `EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0` に直した。`LicenseTermTest`、`LicensesControllerTest.acP15_*` で確認。CSV に出てくる 10 種類の ID すべてで、リンク先のページが存在する（HTTP 200）ことを確かめた。`./gradlew spotlessApply build` 成功（テスト 309 件、失敗 0 件）。
+
+## PO 受け入れ（v1.3、2026-12-04）
+⏳ PO 確認待ちだった項目（AC-P17 の 400px の表示）を含め、PO が v1.3 を受け入れ OK とした。

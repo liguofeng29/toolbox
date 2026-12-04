@@ -37,6 +37,7 @@ main { flex: 1; }
 }
 /* 免責事項（doc/features/portal/spec.md v1.1） */
 .disclaimer { margin: 0.25rem 0 0; color: var(--pico-muted-color); }
+.footer-links { margin: 0.25rem 0 0; }
 .logo { display: inline-flex; align-items: center; gap: 0.5rem; }
 .logo-image { border-radius: 50%; }
 

@@ -1,0 +1,32 @@
+種類,名前,URL,ライセンス,成果物
+LIBRARY,Apache PDFBox,https://pdfbox.apache.org/,Apache-2.0,org.apache.pdfbox:pdfbox org.apache.pdfbox:pdfbox-io org.apache.pdfbox:fontbox org.apache.pdfbox:xmpbox
+LIBRARY,Apache Tomcat,https://tomcat.apache.org/,Apache-2.0,org.apache.tomcat.embed:tomcat-embed-core org.apache.tomcat.embed:tomcat-embed-el org.apache.tomcat.embed:tomcat-embed-websocket
+LIBRARY,AttoParser,https://www.attoparser.org/,Apache-2.0,org.attoparser:attoparser
+LIBRARY,autolink-java,https://github.com/robinst/autolink-java,MIT,org.nibor.autolink:autolink
+LIBRARY,ClassMate,https://github.com/FasterXML/java-classmate,Apache-2.0,com.fasterxml:classmate
+LIBRARY,commonmark-java,https://github.com/commonmark/commonmark-java,BSD-2-Clause,org.commonmark:commonmark org.commonmark:commonmark-ext-autolink org.commonmark:commonmark-ext-gfm-strikethrough org.commonmark:commonmark-ext-gfm-tables org.commonmark:commonmark-ext-task-list-items
+LIBRARY,Commons Logging,https://commons.apache.org/proper/commons-logging/,Apache-2.0,commons-logging:commons-logging
+LIBRARY,HdrHistogram,https://hdrhistogram.github.io/HdrHistogram/,CC0-1.0 OR BSD-2-Clause,org.hdrhistogram:HdrHistogram
+LIBRARY,Hibernate Validator,https://hibernate.org/validator/,Apache-2.0,org.hibernate.validator:hibernate-validator
+LIBRARY,Jackson,https://github.com/FasterXML/jackson,Apache-2.0,com.fasterxml.jackson.core:jackson-annotations tools.jackson.core:jackson-core tools.jackson.core:jackson-databind tools.jackson.dataformat:jackson-dataformat-yaml
+LIBRARY,Jakarta Annotations,https://projects.eclipse.org/projects/ee4j.ca,EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0,jakarta.annotation:jakarta.annotation-api
+LIBRARY,Jakarta Validation,https://beanvalidation.org/,Apache-2.0,jakarta.validation:jakarta.validation-api
+LIBRARY,JBoss Logging,https://github.com/jboss-logging/jboss-logging,Apache-2.0,org.jboss.logging:jboss-logging
+LIBRARY,JSpecify,https://jspecify.dev/,Apache-2.0,org.jspecify:jspecify
+LIBRARY,Log4j API,https://logging.apache.org/log4j/,Apache-2.0,org.apache.logging.log4j:log4j-api org.apache.logging.log4j:log4j-to-slf4j
+LIBRARY,Logback,https://logback.qos.ch/,EPL-2.0 OR LGPL-2.1-only,ch.qos.logback:logback-classic ch.qos.logback:logback-core
+LIBRARY,Micrometer,https://micrometer.io/,Apache-2.0,io.micrometer:micrometer-commons io.micrometer:micrometer-core io.micrometer:micrometer-jakarta9 io.micrometer:micrometer-observation
+LIBRARY,OpenHTMLtoPDF,https://github.com/openhtmltopdf/openhtmltopdf,LGPL-2.1-or-later,io.github.openhtmltopdf:openhtmltopdf-core io.github.openhtmltopdf:openhtmltopdf-pdfbox
+LIBRARY,PdfBoxGraphics2D,https://github.com/rototor/pdfbox-graphics2d,Apache-2.0,de.rototor.pdfbox:graphics2d
+LIBRARY,SLF4J,https://www.slf4j.org/,MIT,org.slf4j:slf4j-api org.slf4j:jul-to-slf4j
+LIBRARY,SnakeYAML,https://bitbucket.org/snakeyaml/snakeyaml,Apache-2.0,org.yaml:snakeyaml
+LIBRARY,SnakeYAML Engine,https://bitbucket.org/snakeyaml/snakeyaml-engine,Apache-2.0,org.snakeyaml:snakeyaml-engine
+LIBRARY,Spring Boot,https://spring.io/projects/spring-boot,Apache-2.0,org.springframework.boot:spring-boot org.springframework.boot:spring-boot-actuator org.springframework.boot:spring-boot-actuator-autoconfigure org.springframework.boot:spring-boot-autoconfigure org.springframework.boot:spring-boot-health org.springframework.boot:spring-boot-http-converter org.springframework.boot:spring-boot-jackson org.springframework.boot:spring-boot-micrometer-metrics org.springframework.boot:spring-boot-micrometer-observation org.springframework.boot:spring-boot-servlet org.springframework.boot:spring-boot-starter org.springframework.boot:spring-boot-starter-actuator org.springframework.boot:spring-boot-starter-jackson org.springframework.boot:spring-boot-starter-logging org.springframework.boot:spring-boot-starter-micrometer-metrics org.springframework.boot:spring-boot-starter-tomcat org.springframework.boot:spring-boot-starter-thymeleaf org.springframework.boot:spring-boot-starter-tomcat-runtime org.springframework.boot:spring-boot-starter-validation org.springframework.boot:spring-boot-starter-webmvc org.springframework.boot:spring-boot-thymeleaf org.springframework.boot:spring-boot-tomcat org.springframework.boot:spring-boot-validation org.springframework.boot:spring-boot-web-server org.springframework.boot:spring-boot-webmvc
+LIBRARY,Spring Framework,https://spring.io/projects/spring-framework,Apache-2.0,org.springframework:spring-aop org.springframework:spring-beans org.springframework:spring-context org.springframework:spring-core org.springframework:spring-expression org.springframework:spring-web org.springframework:spring-webmvc
+LIBRARY,Thymeleaf,https://www.thymeleaf.org/,Apache-2.0,org.thymeleaf:thymeleaf org.thymeleaf:thymeleaf-spring6
+LIBRARY,Unbescape,https://www.unbescape.org/,Apache-2.0,org.unbescape:unbescape
+LIBRARY,WebJars Locator Lite,https://www.webjars.org/,MIT,org.webjars:webjars-locator-lite
+LIBRARY,ZXing,https://github.com/zxing/zxing,Apache-2.0,com.google.zxing:core
+FONT_AND_CSS,Noto Sans JP,https://fonts.google.com/noto/specimen/Noto+Sans+JP,OFL-1.1,
+FONT_AND_CSS,Noto Sans Mono,https://fonts.google.com/noto/specimen/Noto+Sans+Mono,OFL-1.1,
+FONT_AND_CSS,Pico CSS,https://picocss.com/,MIT,org.webjars.npm:picocss__pico

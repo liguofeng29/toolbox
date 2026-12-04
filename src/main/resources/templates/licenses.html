@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(title='サードパーティのライセンス')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="container">
+  <!--/* 一覧は src/main/resources/third-party-licenses.csv（doc/features/portal/spec.md v1.3） */-->
+  <h1>サードパーティのライセンス</h1>
+  <p>このサービスは、次のオープンソースソフトウェアを利用しています。各ソフトウェアの著作権は、それぞれの作者に帰属します。</p>
+
+  <section th:each="kind : ${kinds}" th:id="|licenses-${kind.name()}|">
+    <h2 th:text="${kind.label()}">ライブラリ</h2>
+    <!--/* 幅の狭い画面では、表の中で横にスクロールさせる（Pico の overflow-auto） */-->
+    <div class="overflow-auto">
+      <table>
+        <thead>
+          <tr><th>名前</th><th>ライセンス</th></tr>
+        </thead>
+        <tbody>
+          <tr th:each="component : ${components.of(kind)}">
+            <td><a th:href="${component.url()}" th:text="${component.name()}" rel="noopener">Spring Boot</a></td>
+            <!--/* ライセンスや例外の ID だけを全文のページ（SPDX）へのリンクにし、OR などの区切りの語は文字のまま出す */-->
+            <td><code><th:block th:each="term, status : ${component.licenseTerms()}"><a th:if="${term.isLicenseId()}"
+                  th:href="${term.spdxUrl()}" th:text="${term.text()}" rel="noopener">Apache-2.0</a><th:block
+                  th:unless="${term.isLicenseId()}" th:text="${term.text()}">OR</th:block><th:block
+                  th:unless="${status.last}" th:text="' '"></th:block></th:block></code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -59,6 +59,19 @@ spotless {
 	}
 }
 
+// アプリが動くときに使う jar（グループ:成果物）の一覧。サードパーティのライセンスの一覧（third-party-licenses.csv）と
+// 合っているかをテストで確かめるために渡す（doc/features/portal/spec.md v1.3 AC-P16）。
+// 開発中だけ使う DevTools を含まないよう、runtimeClasspath ではなく、本番の jar に入るもの（productionRuntimeClasspath）を使う
+def runtimeArtifacts = configurations.productionRuntimeClasspath.incoming.artifacts.resolvedArtifacts.map { artifacts ->
+	artifacts.collect { it.id.componentIdentifier }
+		.findAll { it instanceof ModuleComponentIdentifier }
+		.collect { "${it.group}:${it.module}" }
+		.unique()
+		.sort()
+		.join(',')
+}
+
 tasks.named('test') {
 	useJUnitPlatform()
+	jvmArgumentProviders.add({ ["-Dtoolbox.runtimeArtifacts=${runtimeArtifacts.get()}"] } as CommandLineArgumentProvider)
 }
