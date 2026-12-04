@@ -21,11 +21,15 @@
 |--------|-----|------|
 | Markdown の変換 | `/tools/markdown-export` | Markdown を HTML・PDF に変換してダウンロード |
 
+### 画像
+| ツール | URL | 概要 |
+|--------|-----|------|
+| QR コード生成 | `/tools/qr-code` | URL や文章から QR コードを作り、PNG で保存 |
+
 ### 開発者向け
 | ツール | URL | 概要 |
 |--------|-----|------|
 | JSON 整形 | `/tools/json-formatter` | JSON の整形・圧縮と、文法の誤りの場所の表示 |
-| QR コード生成 | `/tools/qr-code` | URL や文章から QR コードを作り、PNG で保存 |
 | YAML ⇔ JSON 変換 | `/tools/yaml-json` | YAML と JSON の相互変換と、書き方の誤りの場所の表示 |
 | 正規表現テスター | `/tools/regex-tester` | 正規表現の一致した部分とグループの表示 |
 

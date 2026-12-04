@@ -32,12 +32,18 @@ class ToolCatalogTest {
 
     assertThat(groups)
         .extracting(ToolGroup::category)
-        .containsExactly(ToolCategory.DATE_AND_CALENDAR, ToolCategory.TEXT, ToolCategory.DEVELOPER);
+        .containsExactly(
+            ToolCategory.DATE_AND_CALENDAR,
+            ToolCategory.TEXT,
+            ToolCategory.IMAGE,
+            ToolCategory.DEVELOPER);
     assertThat(groups.get(0).tools()).extracting(Tool::name).containsExactly("年間カレンダー", "タイマー");
     assertThat(groups.get(1).tools()).extracting(Tool::name).containsExactly("Markdown の変換");
-    assertThat(groups.get(2).tools())
+    // v1.4: QR コード生成は「画像」
+    assertThat(groups.get(2).tools()).extracting(Tool::name).containsExactly("QR コード生成");
+    assertThat(groups.get(3).tools())
         .extracting(Tool::name)
-        .containsExactly("JSON 整形", "QR コード生成", "YAML ⇔ JSON 変換", "正規表現テスター");
+        .containsExactly("JSON 整形", "YAML ⇔ JSON 変換", "正規表現テスター");
   }
 
   private static Tool tool(ToolCategory category, String name) {

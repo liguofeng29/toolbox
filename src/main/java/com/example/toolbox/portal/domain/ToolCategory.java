@@ -5,6 +5,7 @@ public enum ToolCategory {
   DATE_AND_CALENDAR("日付・暦"),
   TEXT("文章"),
   MONEY_AND_CALCULATION("お金・計算"),
+  IMAGE("画像"),
   DEVELOPER("開発者向け");
 
   private final String label;

@@ -31,15 +31,12 @@ public final class ToolCatalog {
                 "Markdown を HTML・PDF に変換してダウンロードする",
                 "/tools/markdown-export"),
             new Tool(
+                ToolCategory.IMAGE, "QR コード生成", "URL や文章から QR コードを作り、PNG で保存する", "/tools/qr-code"),
+            new Tool(
                 ToolCategory.DEVELOPER,
                 "JSON 整形",
                 "JSON を見やすく整形し、誤りの場所を示す",
                 "/tools/json-formatter"),
-            new Tool(
-                ToolCategory.DEVELOPER,
-                "QR コード生成",
-                "URL や文章から QR コードを作り、PNG で保存する",
-                "/tools/qr-code"),
             new Tool(
                 ToolCategory.DEVELOPER,
                 "YAML ⇔ JSON 変換",

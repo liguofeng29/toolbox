@@ -39,13 +39,15 @@ class HomeControllerTest {
         .andExpect(content().string(containsString("JSON 整形")));
   }
 
-  /** doc/features/qr-code/spec.md AC-01 */
+  /** doc/features/qr-code/spec.md AC-01。portal v1.4 から「画像」の下に並ぶ。 */
   @Test
-  void ac01_homeLinksToQrCode() throws Exception {
-    mockMvc
-        .perform(get("/"))
-        .andExpect(content().string(containsString("href=\"/tools/qr-code\"")))
-        .andExpect(content().string(containsString("QR コード生成")));
+  void ac01_homeLinksToQrCodeUnderImage() throws Exception {
+    String html = mockMvc.perform(get("/")).andReturn().getResponse().getContentAsString();
+
+    assertThat(html).contains("href=\"/tools/qr-code\"").contains("<h3>QR コード生成</h3>");
+    assertThat(html.indexOf("/tools/qr-code"))
+        .isGreaterThan(html.indexOf("<h2>画像</h2>"))
+        .isLessThan(html.indexOf("<h2>開発者向け</h2>"));
   }
 
   /** doc/features/yaml-json/spec.md AC-01 */
@@ -96,7 +98,7 @@ class HomeControllerTest {
         .andExpect(content().string(containsString("class=\"tool-card\"")));
   }
 
-  /** v1.2: カテゴリの見出しの下に、そのカテゴリのツールだけが並ぶ。 */
+  /** v1.2: カテゴリの見出しの下に、そのカテゴリのツールだけが並ぶ（v1.3 で「文章」、v1.4 で「画像」が加わった）。 */
   @Test
   void acP11_toolsAreShownUnderCategoryHeadings() throws Exception {
     String html =
@@ -112,6 +114,8 @@ class HomeControllerTest {
             "<h2>日付・暦</h2> <div class=\"tool-grid\">.*?/tools/year-calendar.*?</div> </section>"
                 + " <section class=\"tool-category\"> <h2>文章</h2>"
                 + " <div class=\"tool-grid\">.*?/tools/markdown-export.*?</div> </section>"
+                + " <section class=\"tool-category\"> <h2>画像</h2>"
+                + " <div class=\"tool-grid\">.*?/tools/qr-code.*?</div> </section>"
                 + " <section class=\"tool-category\"> <h2>開発者向け</h2>")
         .doesNotContain("<h2>お金・計算</h2>");
     assertThat(html.indexOf("<h2>開発者向け</h2>"))
