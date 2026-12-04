@@ -4,7 +4,7 @@
 
 便利な Web ツールを、少しずつ足していく Web サービスです。
 
-**公開中のサービス: https://toolbox-kdkk6qeq4q-an.a.run.app**（しばらく使われていないと、最初の表示に数秒かかります）
+公開中のサービス: [https://toolbox-kdkk6qeq4q-an.a.run.app](https://toolbox-kdkk6qeq4q-an.a.run.app)
 
 **AI 駆動開発の学習**が目的です。PO（人間）と開発メンバー（Claude）の 2 人で、設計書を先に書いてから作っています。
 
@@ -24,9 +24,6 @@
                 ▲
 GitHub に push ─┘ GitHub Actions がテストして、自動で反映する
 ```
-- 1 つの Spring Boot のアプリが、すべてのツールの画面を返します。データベースはありません。
-- ツールごとにパッケージを分けています。詳しくは [doc/architecture.md](doc/architecture.md) にあります。
-- master に push すると、テストに合格したときだけ Cloud Run に反映されます。詳しくは [doc/deployment.md](doc/deployment.md) にあります。
 
 ## 使い方（開発）
 前提: JDK 21（環境変数 `JAVA_HOME` を JDK 21 に向ける）
@@ -52,7 +49,6 @@ GitHub に push すると、GitHub Actions が動きます。
 | [CLAUDE.md](CLAUDE.md) | 開発メンバー（Claude）への作業の指示 | Claude（人は読まなくてよい） |
 
 ## 提供しているツール
-ホーム画面と同じカテゴリ・順番で並べています（ツールがまだないカテゴリは載せていません）。
 
 ### 日付・暦
 | ツール | URL | 概要 |
