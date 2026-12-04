@@ -69,3 +69,6 @@ PO の指示で、ライセンスの種類を SPDX の全文のページへの�
 | AC-P11 | ✅ 自動 | `ToolCatalogTest.acP11_standardCatalogPutsEachToolInItsCategory`（カテゴリが 日付・暦 → 文章 → 画像 → 開発者向け の順、QR コード生成は「画像」）、`HomeControllerTest.acP11_toolsAreShownUnderCategoryHeadings`（「画像」の見出しの下に QR コード生成のカード）、`HomeControllerTest.ac01_homeLinksToQrCodeUnderImage` |
 | AC-P01〜AC-P03・AC-P13 | ✅ 自動 | 既存のテストがすべて合格 |
 | AC-P12 | ⏳ PO 確認待ち | 見た目（カテゴリが 1 つ増えた状態で、400px・768px・1280px で崩れないか）。CSS は変えていない |
+
+## PO 受け入れ（v1.4、2026-12-04）
+⏳ PO 確認待ちだった項目（AC-P12 の見た目）を含め、PO が v1.4 を受け入れ OK とした。
