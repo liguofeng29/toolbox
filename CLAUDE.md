@@ -26,6 +26,8 @@
 6. コードの変更後は `./gradlew spotlessApply build` が通ることを確認する。
 
 ## ルール
+- 文章（設計書・README など）は、中学生が読んで分かるように書く: [.claude/rules/writing.md](.claude/rules/writing.md)（Markdown のファイルを扱うときに自動で読み込まれる）
+- コミットは 1 つの流れごとに分け、メッセージには「なぜ」も書く: [.claude/rules/commit.md](.claude/rules/commit.md)
 - 機密情報をリポジトリに保存しない: [.claude/rules/secrets.md](.claude/rules/secrets.md)（全ファイル共通。常に読み込まれる）
 - Java コーディング規約: [.claude/rules/java-coding.md](.claude/rules/java-coding.md)（Java ファイルを扱うときに自動で読み込まれる）
 - CSS: 共通の見た目は Pico CSS に任せ、`app.css` には画面固有の見た目だけを書く（[doc/architecture.md](doc/architecture.md) の「CSS の方針」）。
