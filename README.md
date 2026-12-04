@@ -19,20 +19,12 @@
 | テストフレームワーク | JUnit 5 / AssertJ / MockMvc |
 | 実行環境 | Google Cloud Run（[doc/deployment.md](doc/deployment.md)） |
 
-## 全体の仕組み
-```
-ブラウザ ──▶ Cloud Run（Spring Boot のアプリ 1 つ）──▶ HTML を返す
-                ▲
-GitHub に push ─┘ GitHub Actions がテストして、自動で反映する
-```
-
 ## 使い方（開発）
 前提: JDK 21（環境変数 `JAVA_HOME` を JDK 21 に向ける）
 
 ```sh
 ./gradlew bootRun         # 起動 → http://localhost:8080（止めるときは Ctrl+C）
 ./gradlew build           # コンパイル + テスト + 整形チェック
-./gradlew spotlessApply   # Google Java Style に自動で整形する（コミットの前に実行）
 ```
 
 GitHub に push すると、GitHub Actions が動きます。
