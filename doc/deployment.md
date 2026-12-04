@@ -42,7 +42,7 @@ flowchart LR
   GA -->|3. コンテナを保存| AR[Artifact Registry<br>asia-northeast1]
   GA -->|4. 反映| CR[Cloud Run<br>toolbox]
   AR --> CR
-  User[利用者] -->|https://toolbox-….run.app| CR
+  User[利用者] -->|https://toolbox-kdkk6qeq4q-an.a.run.app| CR
 ```
 
 ### Cloud Run の設定
@@ -56,7 +56,7 @@ flowchart LR
 | 起動時の CPU ブースト | 有効 | 最初の表示の待ち時間を短くする（追加料金なし） |
 | 認証 | なし（誰でも開ける） | 公開の Web ツールのため |
 | 実行するサービスアカウント | `toolbox-run`（権限なし） | アプリは Google Cloud の機能を使わないので、権限を持たせない |
-| URL | Cloud Run が発行する `https://toolbox-….run.app` | 独自ドメインは使わない（必要になったら検討する） |
+| URL | Cloud Run が発行した `https://toolbox-kdkk6qeq4q-an.a.run.app` | 独自ドメインは使わない（必要になったら検討する） |
 
 ### コンテナ
 - `Dockerfile` は、GitHub Actions でビルドした jar（`build/libs/toolbox.jar`）を、JRE だけのイメージ（`eclipse-temurin:21-jre`）に入れる。ビルドはコンテナの外で行い、Dockerfile は読みやすく短く保つ。
@@ -79,6 +79,8 @@ git clone https://github.com/liguofeng29/toolbox.git
 cd toolbox
 PROJECT_ID=<プロジェクト ID> GITHUB_REPO=liguofeng29/toolbox bash deploy/setup-gcp.sh
 ```
+- すでに clone してあるときは、`cd ~/toolbox && git pull` で最新にしてから、3 行目だけを実行する。
+- プロジェクト ID は `gcloud projects list` の `PROJECT_ID` の列で確かめられる。
 
 `deploy/setup-gcp.sh` が行うこと（何度実行しても同じ結果になる）:
 1. 必要な API を有効にする（Cloud Run・Artifact Registry・IAM など）。
@@ -103,9 +105,65 @@ PROJECT_ID=<プロジェクト ID> GITHUB_REPO=liguofeng29/toolbox bash deploy/s
 2. GitHub Actions の `build`（既存）と `deploy` が動く。`deploy` はテストに合格したときだけ反映する。
 3. 反映後の URL は、deploy の実行結果の最後に表示される。
 
+## 5. 公開のしかた（ドメイン・HTTPS・WAF）
+**今は Cloud Run が発行する URL をそのまま使い、WAF は付けない（0 円）。** 独自ドメインが欲しくなったら、後から足す。
+
+| 項目 | 今の状態 |
+|------|----------|
+| URL | `https://toolbox-kdkk6qeq4q-an.a.run.app`（Cloud Run が発行。名前は変えられない。README にも載せている） |
+| HTTPS | 自動。証明書は Google が発行・更新する（作業・費用なし） |
+| 独自ドメイン | 使わない |
+| WAF | なし（Cloud Run 単体には WAF がない） |
+| DDoS | Google の入口（フロントエンド）で、大規模な攻撃はある程度防がれる |
+
+### WAF を付けない理由
+- ログイン・データベースがなく、利用者のデータも保存しない。WAF で守る対象がほとんどない。
+- 入力には上限がある（100,000 文字、ファイルは 1 MB）。Markdown の HTML タグは文字のまま出し、PDF の作成時に外部の URL を読まない。
+- いちばんのリスクは大量のアクセスによる料金の増加で、これは最大 1 台の制限と予算アラートで抑える（1 章）。本格的な WAF（Cloud Armor）は、ロードバランサーと合わせて**毎月 3,000 円以上**かかり、守る対象に比べて高すぎる。
+
+### 後から足せる方法
+| 方法 | 独自ドメイン | WAF | 費用 |
+|------|--------------|-----|------|
+| A. 今のまま | なし | なし | 0 円 |
+| B. Firebase Hosting を前に置く | あり（HTTPS も自動・無料） | なし | ドメイン代だけ（年 1,500〜2,000 円ほど） |
+| C. B に Cloudflare（無料プラン）を足す | あり | 簡易的なもの | ドメイン代だけ（※設定の細部は、選ぶときに確かめる） |
+| D. ロードバランサー＋Cloud Armor | あり | 本格的 | 月 3,000 円以上（ロードバランサー約 $18、Cloud Armor $5＋ルール 1 つにつき $1） |
+
+- Cloud Run のドメインマッピング（独自ドメインを直接つなぐ機能）は、プレビュー版で Google が本番に勧めていないので使わない。
+
+## 6. セキュリティ（誰が何をできるか）
+**コードと仕組みは誰でも見られるが、この環境にデプロイしたり変更したりできるのは、リポジトリに書き込める人（今は PO だけ）に限られる。**
+
+| やりたいこと | 他人 | PO |
+|--------------|------|----|
+| コード・deploy.yml・スクリプトを見る | できる（公開リポジトリ） | できる |
+| 公開したツール（`run.app` の URL）を使う | できる（公開する目的どおり） | できる |
+| この環境にデプロイする | **できない** | できる |
+| Google Cloud の設定を見る・変える | **できない** | できる |
+| コードをコピーして、自分の Google Cloud にデプロイする | できる（この環境には影響しない） | — |
+
+### 他人がデプロイできない理由（関門が 2 つある）
+1. **GitHub**: deploy が動くのは「master への push」と「手動実行」だけ。どちらもリポジトリへの書き込み権限が要る。
+2. **Google Cloud**: GitHub Actions が出す証明書には、どのリポジトリ・どのブランチで動いているかが書かれ、GitHub が署名している（偽造できない）。Google Cloud は `liguofeng29/toolbox` の master 以外を拒否するので、フォークで deploy.yml を書き換えて実行しても、プルリクエストから実行しても入れない（`deploy/setup-gcp.sh` の `--attribute-condition`）。
+
+さらに、鍵ファイルがどこにも存在しないので、盗まれるものもない。
+
+### 知っておくこと
+- 公開リポジトリでは、GitHub Actions の実行ログを誰でも見られる。ログにはプロジェクト ID やサービスアカウントの名前が出るが、宛先を示す名前で、それだけでは何もできない（上の関門 2 で止まる）。
+- 公開の URL は誰でも開けるので、大量のアクセスを受ける可能性はある。料金は最大 1 台の制限と予算アラートで抑える（1 章）。
+
+### PO が守ること
+| こと | 理由 |
+|------|------|
+| **GitHub と Google のアカウントで 2 段階認証を有効にする** | 残るリスクのうち最大のものは、アカウントの乗っ取り。乗っ取られると、上の関門はどちらも意味がなくなる |
+| 他人のプルリクエストは、中身を確認してから master にマージする | master に入ったコードは、そのまま本番に反映される |
+
 ## 決定事項ログ
 | 日付 | 決定事項 | 決定者 |
 |------|----------|--------|
 | 2026-12-04 | Google Cloud Run にデプロイする。最も気にするのは料金 | PO |
 | 2026-12-04 | 認証情報が必要なら、リポジトリの外（GitHub など）に持たせる | PO |
 | 2026-12-04 | 鍵ファイルを使わず Workload Identity 連携にする（GitHub には秘密ではない識別子だけを変数で置く）。東京リージョン・最小 0・最大 1 台・メモリ 1 GiB・予算アラート 500 円 | 開発メンバー提案 |
+| 2026-12-04 | 公開は Cloud Run の URL（`run.app`）のまま、WAF は付けない。独自ドメインが欲しくなったら Firebase Hosting などを後から足す（5 章） | 開発メンバー提案（PO が記載を了承） |
+| 2026-12-04 | 誰が何をできるか・PO が守ること（2 段階認証、プルリクエストの確認）を記録する（6 章） | PO |
+| 2026-12-04 | 初回のデプロイに成功。公開 URL（`https://toolbox-kdkk6qeq4q-an.a.run.app`）を README に載せる（公開を前提とした URL で、秘密は含まない） | PO |

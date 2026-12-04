@@ -64,4 +64,4 @@ flowchart LR
 
 ## その他のドキュメント
 - [architecture.md](architecture.md) — 全体設計（技術スタック・パッケージ構成・非機能要件・CSS とロギングの方針）
-- [deployment.md](deployment.md) — デプロイ（Google Cloud Run。料金・構成・初回の準備）
+- [deployment.md](deployment.md) — デプロイ（Google Cloud Run。料金・構成・初回の準備・公開のしかた・セキュリティ）
