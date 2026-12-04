@@ -31,6 +31,7 @@
 - 機密情報をリポジトリに保存しない: [.claude/rules/secrets.md](.claude/rules/secrets.md)（全ファイル共通。常に読み込まれる）
 - Java コーディング規約: [.claude/rules/java-coding.md](.claude/rules/java-coding.md)（Java ファイルを扱うときに自動で読み込まれる）
 - CSS: 共通の見た目は Pico CSS に任せ、`app.css` には画面固有の見た目だけを書く（[doc/architecture.md](doc/architecture.md) の「CSS の方針」）。
+- 開発の流れ・ルール・仕組み（デプロイなど）を変えたら、同じ流れの中で `.claude/skills/` と `.claude/rules/` も見直し、合わなくなった所を直す。
 
 ## 環境の注意点
 - シェルの既定 Java は 1.8。Gradle を実行するときは `export JAVA_HOME="/c/Program Files/Eclipse Adoptium/jdk-21.0.13.10002-hotspot"` を付ける。

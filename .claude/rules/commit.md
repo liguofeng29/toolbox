@@ -25,4 +25,5 @@ Co-Authored-By: ...
 
 ## 3. コミット・push のタイミング
 - コミット・push は、PO の指示があるときだけする（CLAUDE.md「役割」）。
+- master に push すると、本番に自動でデプロイされる（`doc/deployment.md`）。push したら、deploy が成功したことを確かめる。
 - コミットの前に `git status` と差分を見て、意図しないファイルや値が入っていないか確かめる（`.claude/rules/secrets.md`）。
