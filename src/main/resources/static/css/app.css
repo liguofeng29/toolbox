@@ -40,6 +40,8 @@ main { flex: 1; }
 .footer-links { margin: 0.25rem 0 0; }
 .logo { display: inline-flex; align-items: center; gap: 0.5rem; }
 .logo-image { border-radius: 50%; }
+/* サイト名はサイトの顔なので、本文より大きくする（doc/features/portal/spec.md v1.5） */
+.logo strong { font-size: 1.5rem; }
 
 .visually-hidden {
   position: absolute;

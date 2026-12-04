@@ -14,7 +14,7 @@ import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 
-/** 共通ヘッダー・フッターの受け入れ条件（doc/features/portal/spec.md AC-P01・AC-P02・AC-P06・AC-P10・AC-P13）。 */
+/** 共通ヘッダー・フッターの受け入れ条件（doc/features/portal/spec.md AC-P01・AC-P02・AC-P06・AC-P10・AC-P13・AC-P18）。 */
 @SpringBootTest
 @AutoConfigureMockMvc
 class CommonLayoutTest {
@@ -47,7 +47,9 @@ class CommonLayoutTest {
     assertThat(html)
         .contains("<header class=\"site-header no-print\">")
         .contains("<a class=\"logo\" href=\"/\">")
-        .contains("<img class=\"logo-image\" src=\"/images/logo.png\" alt=\"\"")
+        // AC-P18（v1.5）: ロゴ画像は 36px
+        .contains(
+            "<img class=\"logo-image\" src=\"/images/logo.png\" alt=\"\" width=\"36\" height=\"36\">")
         .contains("<strong>Toolbox</strong> </a>")
         // 出力時に Spring がバージョン付きの URL（/webjars/picocss__pico/2.1.1/...）に書き換える
         .containsPattern("href=\"/webjars/picocss__pico/[0-9.]+/css/pico.min.css\"")
