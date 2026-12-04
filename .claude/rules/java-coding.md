@@ -53,7 +53,7 @@ com.example.toolbox.<feature>
 ## 4. ロギング
 - `private static final Logger log = LoggerFactory.getLogger(Xxx.class);`（SLF4J）。Logback 固有の API は使わない。
 - メッセージはプレースホルダーで書く: `log.info("loaded {} holidays", count)`（文字列連結はしない）。
-- レベルの使い分けは `doc/architecture.md` の「ロギング方針」に従う。例外は最後の引数に渡してスタックトレースを残す。
+- レベルの使い分けは `doc/architecture.md` の「ログの方針」に従う。例外は最後の引数に渡してスタックトレースを残す。
 - domain ではログを出さない（ログは infrastructure と application の責務）。
 
 ## 5. テスト
