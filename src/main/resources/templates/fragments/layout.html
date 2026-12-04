@@ -27,11 +27,13 @@
 
 <footer th:fragment="footer" class="site-footer no-print">
   <div class="container">
-    <small>© 2026 Toolbox</small>
-    <!--/* 免責事項（doc/features/portal/spec.md v1.1） */-->
+    <!--/* 大事な順に 3 段で並べる（doc/features/portal/spec.md v1.6） */-->
+    <!--/* 1 段目: 入力したデータを保存しないこと。免責事項より目立たせる */-->
+    <p class="no-storage-notice"><small>入力したデータは、サーバーに保存せず、ログにも残しません。</small></p>
+    <!--/* 2 段目: 免責事項（v1.1） */-->
     <p class="disclaimer"><small>本サービスの利用により生じたいかなる損害についても、運営者は一切の責任を負いません。</small></p>
-    <!--/* サードパーティのライセンス（doc/features/portal/spec.md v1.3） */-->
-    <p class="footer-links"><small><a th:href="@{/licenses}">サードパーティのライセンス</a></small></p>
+    <!--/* 3 段目: 著作権表示とサードパーティのライセンス（v1.3） */-->
+    <p class="footer-meta"><small>© 2026 Toolbox ・ <a th:href="@{/licenses}">サードパーティのライセンス</a></small></p>
   </div>
 </footer>
 

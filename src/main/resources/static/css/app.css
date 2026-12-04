@@ -35,9 +35,14 @@ main { flex: 1; }
   background: var(--chrome-bg);
   text-align: center;
 }
-/* 免責事項（doc/features/portal/spec.md v1.1） */
-.disclaimer { margin: 0.25rem 0 0; color: var(--pico-muted-color); }
-.footer-links { margin: 0.25rem 0 0; }
+/* フッターは大事な順に 3 段で並べる（doc/features/portal/spec.md v1.6） */
+/* 折り返したとき、2 行目が 1〜2 文字だけにならないよう、行の長さをそろえる */
+.site-footer p { margin: 0.25rem 0 0; text-wrap: balance; }
+.site-footer p:first-child { margin-top: 0; }
+/* 1 段目: 入力したデータを保存しないこと。太字・本文と同じ色で、免責事項より目立たせる */
+.no-storage-notice { font-weight: bold; color: var(--pico-color); }
+/* 2 段目: 免責事項（v1.1） */
+.disclaimer { color: var(--pico-muted-color); }
 .logo { display: inline-flex; align-items: center; gap: 0.5rem; }
 .logo-image { border-radius: 50%; }
 /* サイト名はサイトの顔なので、本文より大きくする（doc/features/portal/spec.md v1.5） */

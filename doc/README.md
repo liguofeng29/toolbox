@@ -13,7 +13,7 @@
 
 | 機能 | 状態 | Status | 仕様 | 受け入れ確認結果 |
 |------|------|--------|------|------------------|
-| ポータル（ホーム・共通レイアウト） | DONE | Done（v1.5） | [spec.md](features/portal/spec.md) | [acceptance.md](features/portal/acceptance.md) |
+| ポータル（ホーム・共通レイアウト） | WIP | 実装済み・受け入れ待ち（v1.6） | [spec.md](features/portal/spec.md) | [acceptance.md](features/portal/acceptance.md) |
 | 年間カレンダー | DONE | Done（v2.12） | [spec.md](features/year-calendar/spec.md) | [acceptance.md](features/year-calendar/acceptance.md) |
 | JSON 整形 | DONE | Done（v2） | [spec.md](features/json-formatter/spec.md) | [acceptance.md](features/json-formatter/acceptance.md) |
 | QR コード生成 | DONE | Done | [spec.md](features/qr-code/spec.md) | [acceptance.md](features/qr-code/acceptance.md) |
