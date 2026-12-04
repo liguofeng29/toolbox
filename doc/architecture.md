@@ -99,3 +99,16 @@ com.example.toolbox
 2. `com.example.toolbox.<tool>` パッケージに、domain / application / presentation を作る（必要なら infrastructure も）。
 3. `portal.domain.ToolCatalog` に、ツールをカテゴリ付きで登録する。
 4. テンプレートを `templates/tools/<tool>.html` に置く。
+
+## 決定事項ログ
+上の方針を決めたときの記録。方針の本文には結論だけを書き、理由や経緯はここに残す。
+
+| 日付 | 決定事項 | 決定者 |
+|------|----------|--------|
+| 2026-12-03 | すべての画面でレスポンシブ対応を必須にする（スマホ 400px〜PC） | PO |
+| 2026-12-03 | 配色は明るいもの（ライトテーマ）だけにする。暗い配色（ダークテーマ）には対応しない | PO |
+| 2026-12-03 | 国際化は日本語と英語。言語はブラウザの言語設定だけで決め、画面での切り替えは置かない。JSON 整形から始めた（doc/features/json-formatter/spec.md） | PO |
+| 2026-12-03 | ログは Spring Boot の標準の Logback で出す。Log4j2 は使わない。理由: 追加の設定が要らない。この規模では Log4j2 の速さの利点が生きない。コードは SLF4J で書くので、あとから替えられる | PO |
+| 2026-12-03 | ブラウザの中で動き続ける画面（タイマー）だけは、JavaScript を `static/js/<tool>.js` に置く。属性（`onclick`）に書くと長くて読めないため（doc/features/timer/spec.md） | 開発メンバー（PO が受け入れ時に確認） |
+| 2026-12-04 | 実行環境は Google Cloud Run にする（理由と経緯は doc/deployment.md の決定事項ログ） | PO |
+| 2026-12-04 | 全体設計には結論だけを書き、理由や経緯はこの決定事項ログに残す | PO |
