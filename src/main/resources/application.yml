@@ -12,4 +12,5 @@ spring:
       max-request-size: 11MB
 
 server:
-  port: 8080
+  # Cloud Run は待ち受けるポートを環境変数 PORT で渡す（doc/deployment.md）。手元では 8080
+  port: ${PORT:8080}

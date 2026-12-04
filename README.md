@@ -35,6 +35,7 @@
 | 画面 | Thymeleaf（サーバーサイドレンダリング）＋ Pico CSS |
 | ビルド | Gradle（wrapper 同梱） |
 | テスト | JUnit 5 / AssertJ / MockMvc |
+| 実行環境 | Google Cloud Run（[doc/deployment.md](doc/deployment.md)） |
 
 詳しくは [doc/architecture.md](doc/architecture.md) を参照してください。
 

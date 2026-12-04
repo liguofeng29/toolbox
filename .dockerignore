@@ -1,0 +1,3 @@
+# コンテナに入れるのはビルド済みの jar だけ（Dockerfile）。それ以外は送らない
+*
+!build/libs/toolbox.jar

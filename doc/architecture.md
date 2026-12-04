@@ -11,6 +11,7 @@
 | ビルド | Gradle（wrapper 同梱） |
 | 整形 | Spotless + google-java-format |
 | テスト | JUnit 5 / AssertJ / MockMvc |
+| 実行環境 | Google Cloud Run（コンテナ。詳細は [deployment.md](deployment.md)） |
 
 方針: 単一の Spring Boot プロジェクトで、フロントエンドのビルド工程を持たない。JavaScript は必要になるまで使わない。使う場合も、ブラウザ標準の機能を呼ぶ短い処理（例: `window.print()`、`<dialog>` の `showModal()`、クリップボードへのコピーと「コピーしました」の表示）にとどめ、`onclick` 属性に書く。
 

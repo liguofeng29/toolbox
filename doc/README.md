@@ -32,6 +32,7 @@ doc/
 ├── README.md            このファイル（開発フロー・機能一覧）
 ├── architecture.md      全体設計・非機能要件
 ├── backlog.md           TODO: まだ設計していない要望・アイデア、定期作業
+├── deployment.md        デプロイ（Google Cloud Run）
 └── features/
     ├── _template/       新しい機能のひな形（フォルダごとコピーして使う）
     └── <feature>/       機能ごとのフォルダ
@@ -63,3 +64,4 @@ flowchart LR
 
 ## その他のドキュメント
 - [architecture.md](architecture.md) — 全体設計（技術スタック・パッケージ構成・非機能要件・CSS とロギングの方針）
+- [deployment.md](deployment.md) — デプロイ（Google Cloud Run。料金・構成・初回の準備）

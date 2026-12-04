@@ -1,0 +1,85 @@
+# master に push したら、テストしてから Cloud Run に反映する（doc/deployment.md）。
+# Google Cloud へは Workload Identity 連携で入る（鍵ファイルは使わない）。
+# 必要な値は GitHub のリポジトリ変数に置く: GCP_PROJECT_ID / GCP_WORKLOAD_IDENTITY_PROVIDER / GCP_DEPLOYER_SERVICE_ACCOUNT
+name: deploy
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+# 反映が重ならないよう、同時に 1 つだけ動かす
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  id-token: write # Workload Identity 連携で使う、GitHub の ID トークンを発行するため
+
+env:
+  # deploy/setup-gcp.sh と同じ値にする
+  REGION: asia-northeast1
+  REPOSITORY: toolbox
+  SERVICE: toolbox
+  RUNTIME_SERVICE_ACCOUNT: toolbox-run
+
+jobs:
+  deploy:
+    # リポジトリ変数がまだ登録されていないときは、何もしない（初回の準備の前に失敗し続けないように）
+    if: vars.GCP_PROJECT_ID != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      # コンテナの名前。コミットごとに別の名前にして、どのコミットを反映したかを分かるようにする
+      - name: Set the image name
+        run: echo "IMAGE=${REGION}-docker.pkg.dev/${{ vars.GCP_PROJECT_ID }}/${REPOSITORY}/${SERVICE}:${GITHUB_SHA}" >> "$GITHUB_ENV"
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v5
+
+      # テストに合格したときだけ反映する
+      - name: Build
+        run: ./gradlew build
+
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOYER_SERVICE_ACCOUNT }}
+
+      - name: Set up gcloud
+        uses: google-github-actions/setup-gcloud@v3
+
+      - name: Build and push the container
+        run: |
+          gcloud auth configure-docker "${REGION}-docker.pkg.dev" --quiet
+          docker build --tag "$IMAGE" .
+          docker push "$IMAGE"
+
+      # 設定の理由は doc/deployment.md「Cloud Run の設定」
+      - name: Deploy to Cloud Run
+        run: |
+          gcloud run deploy "$SERVICE" \
+            --image="$IMAGE" \
+            --region="$REGION" \
+            --service-account="${RUNTIME_SERVICE_ACCOUNT}@${{ vars.GCP_PROJECT_ID }}.iam.gserviceaccount.com" \
+            --allow-unauthenticated \
+            --min-instances=0 \
+            --max-instances=1 \
+            --memory=1Gi \
+            --cpu=1 \
+            --cpu-boost \
+            --quiet
+
+      - name: Show the URL
+        run: |
+          echo "### Cloud Run の URL" >> "$GITHUB_STEP_SUMMARY"
+          gcloud run services describe "$SERVICE" --region="$REGION" --format='value(status.url)' >> "$GITHUB_STEP_SUMMARY"
