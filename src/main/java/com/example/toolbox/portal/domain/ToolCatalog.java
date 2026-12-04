@@ -26,6 +26,11 @@ public final class ToolCatalog {
                 "カウントダウンのタイマーと、ラップ付きのストップウォッチ",
                 "/tools/timer"),
             new Tool(
+                ToolCategory.TEXT,
+                "Markdown の変換",
+                "Markdown を HTML・PDF に変換してダウンロードする",
+                "/tools/markdown-export"),
+            new Tool(
                 ToolCategory.DEVELOPER,
                 "JSON 整形",
                 "JSON を見やすく整形し、誤りの場所を示す",

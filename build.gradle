@@ -32,6 +32,14 @@ dependencies {
 	implementation 'tools.jackson.dataformat:jackson-dataformat-yaml'
 	// YAML のエイリアスを展開して読むため、直接使う（jackson-dataformat-yaml が使っているものと同じ版）
 	implementation 'org.snakeyaml:snakeyaml-engine:3.0.1'
+	// Markdown を HTML にする（doc/features/markdown-export/spec.md）。表・取り消し線・タスクリスト・自動リンクは拡張で足す
+	implementation 'org.commonmark:commonmark:0.33.0'
+	implementation 'org.commonmark:commonmark-ext-gfm-tables:0.33.0'
+	implementation 'org.commonmark:commonmark-ext-gfm-strikethrough:0.33.0'
+	implementation 'org.commonmark:commonmark-ext-task-list-items:0.33.0'
+	implementation 'org.commonmark:commonmark-ext-autolink:0.33.0'
+	// HTML を PDF にする（同上）。内部で Apache PDFBox を使う
+	implementation 'io.github.openhtmltopdf:openhtmltopdf-pdfbox:1.2.2'
 	developmentOnly 'org.springframework.boot:spring-boot-devtools'
 	testImplementation 'org.springframework.boot:spring-boot-starter-actuator-test'
 	testImplementation 'org.springframework.boot:spring-boot-starter-validation-test'

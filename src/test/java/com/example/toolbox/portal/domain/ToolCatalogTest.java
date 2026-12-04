@@ -27,11 +27,15 @@ class ToolCatalogTest {
   }
 
   @Test
-  void acP11_standardCatalogPutsCalendarInDateAndOthersInDeveloper() {
+  void acP11_standardCatalogPutsEachToolInItsCategory() {
     List<ToolGroup> groups = ToolCatalog.standard().groupedByCategory();
 
+    assertThat(groups)
+        .extracting(ToolGroup::category)
+        .containsExactly(ToolCategory.DATE_AND_CALENDAR, ToolCategory.TEXT, ToolCategory.DEVELOPER);
     assertThat(groups.get(0).tools()).extracting(Tool::name).containsExactly("年間カレンダー", "タイマー");
-    assertThat(groups.get(1).tools())
+    assertThat(groups.get(1).tools()).extracting(Tool::name).containsExactly("Markdown の変換");
+    assertThat(groups.get(2).tools())
         .extracting(Tool::name)
         .containsExactly("JSON 整形", "QR コード生成", "YAML ⇔ JSON 変換", "正規表現テスター");
   }

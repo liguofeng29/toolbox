@@ -77,6 +77,17 @@ class HomeControllerTest {
         .isLessThan(html.indexOf("<h2>開発者向け</h2>"));
   }
 
+  /** doc/features/markdown-export/spec.md AC-01: 「文章」の下に並ぶ。 */
+  @Test
+  void ac01_homeLinksToMarkdownExportUnderText() throws Exception {
+    String html = mockMvc.perform(get("/")).andReturn().getResponse().getContentAsString();
+
+    assertThat(html).contains("href=\"/tools/markdown-export\"").contains("<h3>Markdown の変換</h3>");
+    assertThat(html.indexOf("/tools/markdown-export"))
+        .isGreaterThan(html.indexOf("<h2>文章</h2>"))
+        .isLessThan(html.indexOf("<h2>開発者向け</h2>"));
+  }
+
   @Test
   void acP03_homeHasNoToolListHeading() throws Exception {
     mockMvc
@@ -99,8 +110,9 @@ class HomeControllerTest {
     assertThat(html)
         .containsPattern(
             "<h2>日付・暦</h2> <div class=\"tool-grid\">.*?/tools/year-calendar.*?</div> </section>"
+                + " <section class=\"tool-category\"> <h2>文章</h2>"
+                + " <div class=\"tool-grid\">.*?/tools/markdown-export.*?</div> </section>"
                 + " <section class=\"tool-category\"> <h2>開発者向け</h2>")
-        .doesNotContain("<h2>文章</h2>")
         .doesNotContain("<h2>お金・計算</h2>");
     assertThat(html.indexOf("<h2>開発者向け</h2>"))
         .isLessThan(html.indexOf("/tools/json-formatter"))

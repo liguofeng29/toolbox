@@ -344,3 +344,28 @@ main { flex: 1; }
     print-color-adjust: exact;
   }
 }
+
+/* --- Markdown の変換 ---------------------------------------------------------- */
+/* 入力の枠: ファイルの選択と貼り付けのどちらか一方で入力することが分かるよう、枠線で囲む（Pico の fieldset は枠線がない） */
+.input-frame {
+  border: 1px solid var(--pico-muted-border-color);
+  border-radius: var(--pico-border-radius);
+  padding: var(--pico-spacing);
+}
+.input-frame legend { padding: 0 0.5rem; font-weight: bold; }
+.input-frame .input-limit { margin-bottom: 0.5rem; color: var(--pico-muted-color); }
+.input-frame textarea { margin-bottom: 0; }
+/* 「または」の両側に横線を引く */
+.or-separator {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0.25rem 0 0.75rem;
+  color: var(--pico-muted-color);
+}
+.or-separator::before,
+.or-separator::after { content: ""; flex: 1; border-top: 1px solid var(--pico-muted-border-color); }
+/* Markdown は文章なので折り返すが、表やリストの桁がそろうよう等幅にする */
+#markdown-text { font-family: var(--pico-font-family-monospace); font-size: 0.85rem; }
+/* 出力形式のラジオボタンは横に並べる */
+.format-choice label { display: inline-flex; align-items: center; margin-right: 1.5rem; }

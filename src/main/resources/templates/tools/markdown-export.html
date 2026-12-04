@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!--/* この画面は国際化している。文言は messages*.properties（doc/architecture.md「国際化の方針」） */-->
+<html lang="ja" th:lang="${#locale.language}" data-theme="light" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(title=#{markdownexport.title})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="container">
+  <h1 th:text="#{markdownexport.title}">Markdown の変換</h1>
+
+  <!--/* 結果は画面ではなくファイルで返すので、結果欄はない */-->
+  <form method="post" enctype="multipart/form-data" th:action="@{/tools/markdown-export}">
+    <!--/* ファイルの選択と貼り付けのどちらか一方で入力することが分かるよう、1 つの枠にまとめる。
+           両方あるときはファイルを優先し、そのことを枠の中に書く（doc/features/markdown-export/spec.md 4 章） */-->
+    <fieldset id="markdown-input" class="input-frame">
+      <legend th:text="#{markdownexport.inputFrame}">入力</legend>
+      <p id="markdown-limit" class="input-limit"><small th:text="#{markdownexport.limit(${maxLength})}">上限: 100,000 文字（ファイルは 1 MB まで）</small><br>
+        <small id="markdown-priority" th:text="#{markdownexport.priority}">両方あるときは、ファイルが優先されます</small></p>
+      <input type="file" id="markdown-file" name="file" accept=".md,.markdown,.txt"
+             th:aria-label="#{markdownexport.inputFrame}">
+      <p class="or-separator" th:text="#{markdownexport.or}">または</p>
+      <textarea id="markdown-text" name="text" rows="16" spellcheck="false"
+                th:placeholder="#{markdownexport.placeholder}" th:aria-label="#{markdownexport.placeholder}"
+                th:maxlength="${maxLength}" th:text="${text}"></textarea>
+    </fieldset>
+
+    <fieldset id="markdown-format" class="format-choice">
+      <legend th:text="#{markdownexport.format}">出力形式</legend>
+      <label><input type="radio" name="format" value="HTML" th:checked="${format == 'HTML'}"> HTML</label>
+      <label><input type="radio" name="format" value="PDF" th:checked="${format == 'PDF'}"> PDF</label>
+    </fieldset>
+
+    <div class="tool-actions">
+      <button type="submit" id="convert-button" th:text="#{markdownexport.convert}">変換する</button>
+    </div>
+  </form>
+
+  <p th:if="${message != null}" id="markdown-export-message" class="error-text" th:text="${message}">Markdown を入力するか、ファイルを選んでください</p>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

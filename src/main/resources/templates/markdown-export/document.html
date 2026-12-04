@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<!--/*
+  Markdown の変換で、ダウンロードさせる HTML 文書の型紙（doc/features/markdown-export/spec.md）。
+  - 1 つのファイルで完結させるため、CSS はここに書き、外部の CSS・スクリプトは読み込まない。
+  - PDF もこの文書から作る。PDF を作るライブラリは XML として読むので、空要素は <meta ... /> のように閉じる。
+  - PDF では印刷用（@media print）の指定が使われる。フォント名は OpenHtmlToPdfConverter で登録する名前と合わせる。
+*/-->
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title th:text="${title}">文書のタイトル</title>
+<style>
+@page { size: A4 portrait; margin: 20mm; }
+body {
+  font-family: "Noto Sans JP", sans-serif;
+  line-height: 1.7;
+  color: #222;
+  max-width: 48em;
+  margin: 0 auto;
+  padding: 1em;
+  word-wrap: break-word;
+}
+h1, h2, h3, h4, h5, h6 { line-height: 1.3; margin: 1.4em 0 0.6em; font-weight: bold; }
+h1 { font-size: 1.8em; border-bottom: 1px solid #ccc; padding-bottom: 0.2em; }
+h2 { font-size: 1.45em; border-bottom: 1px solid #ddd; padding-bottom: 0.2em; }
+h3 { font-size: 1.2em; }
+h4, h5, h6 { font-size: 1em; }
+a { color: #0b5cad; }
+code, pre { font-family: "Noto Sans Mono", "Noto Sans JP", monospace; font-size: 0.9em; }
+code { background: #f2f2f2; padding: 0.1em 0.3em; border-radius: 3px; }
+pre { background: #f2f2f2; padding: 0.8em 1em; border-radius: 4px; }
+pre code { background: none; padding: 0; font-size: 1em; }
+blockquote { margin: 1em 0; padding: 0 1em; color: #555; border-left: 4px solid #ccc; }
+table { border-collapse: collapse; margin: 1em 0; }
+th, td { border: 1px solid #999; padding: 0.3em 0.7em; }
+th { background: #eee; font-weight: bold; }
+hr { border: none; border-top: 1px solid #ccc; margin: 1.5em 0; }
+img { max-width: 100%; }
+/* 画面では、幅の広い表・コードは、その中で横にスクロールさせる（スマホで開いたときに、ページ全体が横にはみ出さないように） */
+@media screen { table, pre { display: block; overflow-x: auto; } }
+/* 画面では、コードは閲覧者の等幅フォントにする（日本語はブラウザが別のフォントで補う）。
+   PDF では等幅フォントに日本語がないので、Noto Sans JP で補う指定（上の code, pre）のままにする */
+@media screen { code, pre { font-family: "Noto Sans Mono", monospace; } }
+/* PDF・印刷では、用紙の余白（@page）だけにし、コードの長い行は折り返す */
+@media print {
+  body { max-width: none; margin: 0; padding: 0; font-size: 10.5pt; }
+  pre { white-space: pre-wrap; }
+}
+</style>
+</head>
+<body th:utext="${body}"></body>
+</html>

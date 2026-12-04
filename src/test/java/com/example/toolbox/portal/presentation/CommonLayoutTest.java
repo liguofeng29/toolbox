@@ -27,6 +27,7 @@ class CommonLayoutTest {
         "/",
         "/tools/year-calendar",
         "/tools/timer",
+        "/tools/markdown-export",
         "/tools/json-formatter",
         "/tools/qr-code",
         "/tools/yaml-json",

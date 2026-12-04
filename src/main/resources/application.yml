@@ -4,6 +4,12 @@ spring:
   messages:
     # 対応していない言語のときは、サーバーの言語ではなく messages.properties（日本語）を使う
     fallback-to-system-locale: false
+  servlet:
+    multipart:
+      # Markdown の出力（doc/features/markdown-export/spec.md）は、1 MB を超えるファイルを画面のメッセージで断る。
+      # Spring の上限（既定 1 MB）に先に当たるとエラー画面になるので、余裕を持たせておく
+      max-file-size: 10MB
+      max-request-size: 11MB
 
 server:
   port: 8080
