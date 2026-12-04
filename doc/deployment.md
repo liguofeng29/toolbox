@@ -1,9 +1,13 @@
 # デプロイ（Google Cloud Run）
 
 ## 結論
-- **Google Cloud Run（東京リージョン）にデプロイする。** 使っていないときはインスタンスが 0 台になり、料金がかからない。個人で使う程度のアクセスなら、**毎月の無料枠に収まり、ほぼ 0 円**で動く。
-- master に push すると、GitHub Actions がテスト → コンテナの作成 → Cloud Run への反映までを自動で行う。
-- GitHub Actions から Google Cloud へは **Workload Identity 連携**で入る。**鍵ファイル（サービスアカウントキー）を作らないので、漏れて困る認証情報がどこにも存在しない。** GitHub に置くのは、プロジェクト ID などの「秘密ではない識別子」だけ（リポジトリ変数）。
+- **Google Cloud Run（東京リージョン）で動かす。**
+  - 使われていないときは、動いているサーバー（インスタンス）が 0 台になる。そのあいだは料金がかからない。
+  - 個人で使う程度なら、**毎月の無料枠に収まり、ほぼ 0 円**で動く。
+- master に push すると、GitHub Actions が自動で「テスト → コンテナを作る → Cloud Run に反映」までする。
+- GitHub Actions は、**Workload Identity 連携**（鍵ファイルを使わずに Google Cloud に入る仕組み）で Google Cloud に入る。
+  - **鍵ファイル（サービスアカウントキー）を作らない。そのため、漏れて困る秘密がどこにもない。**
+  - GitHub に置くのは、プロジェクト ID などの秘密ではない値だけ（リポジトリ変数）。
 
 ## 1. 料金の比較（2026-12 時点）
 | サービス | アクセスがないときの料金 | 月額の目安（このアプリ・個人利用） | アプリの変更 |
@@ -13,7 +17,7 @@
 | AWS Lambda | 0 円 | 0 円（無料枠に収まる） | **必要**（Spring Boot を Lambda 用に作り替え、起動の遅さへの対策も要る） |
 | AWS ECS Fargate | かかる（タスク＋ロードバランサー） | 約 3,000 円〜（ロードバランサーだけで月 $16 以上） | なし |
 
-→ 料金とアプリの変更の少なさの両方で、Cloud Run がいちばん有利。AWS で 0 円にできるのは Lambda だけで、作り替えが必要になる。
+→ 料金でも、アプリを変えずに済む点でも、Cloud Run がいちばんよい。AWS で 0 円にできるのは Lambda だけで、アプリの作り替えが必要になる。
 
 ### Cloud Run の無料枠（毎月・請求先アカウントごと）
 | 項目 | 無料枠 | このアプリでの使い方 |
@@ -55,7 +59,7 @@ flowchart LR
 | CPU | 1、リクエストの処理中だけ割り当て（リクエスト単位の課金） | 処理していない間は課金されない |
 | 起動時の CPU ブースト | 有効 | 最初の表示の待ち時間を短くする（追加料金なし） |
 | 認証 | なし（誰でも開ける） | 公開の Web ツールのため |
-| 実行するサービスアカウント | `toolbox-run`（権限なし） | アプリは Google Cloud の機能を使わないので、権限を持たせない |
+| 実行するサービスアカウント（アプリが Google Cloud の中で使う身分） | `toolbox-run`（権限なし） | アプリは Google Cloud の機能を使わないので、権限を持たせない |
 | URL | Cloud Run が発行した `https://toolbox-kdkk6qeq4q-an.a.run.app` | 独自ドメインは使わない（必要になったら検討する） |
 
 ### コンテナ
@@ -82,11 +86,13 @@ PROJECT_ID=<プロジェクト ID> GITHUB_REPO=liguofeng29/toolbox bash deploy/s
 - すでに clone してあるときは、`cd ~/toolbox && git pull` で最新にしてから、3 行目だけを実行する。
 - プロジェクト ID は `gcloud projects list` の `PROJECT_ID` の列で確かめられる。
 
-`deploy/setup-gcp.sh` が行うこと（何度実行しても同じ結果になる）:
+`deploy/setup-gcp.sh` がすること（何度実行しても、同じ結果になる）:
 1. 必要な API を有効にする（Cloud Run・Artifact Registry・IAM など）。
 2. コンテナの置き場（Artifact Registry）を作り、最新の 2 つだけを残す設定にする。
-3. サービスアカウントを 2 つ作る。デプロイ用の `github-deployer`（Cloud Run への反映とコンテナの保存だけができる）と、実行用の `toolbox-run`（権限なし）。
-4. Workload Identity 連携を作る。**このリポジトリの master ブランチからの実行だけ**が `github-deployer` として入れるように制限する（フォークや別のブランチからは入れない）。
+3. サービスアカウント（Google Cloud の中で使う身分）を 2 つ作る。
+   - デプロイ用の `github-deployer`: Cloud Run への反映と、コンテナの保存だけができる。
+   - 実行用の `toolbox-run`: 権限なし。
+4. Workload Identity 連携を作る。**このリポジトリの master ブランチから動かしたときだけ**、`github-deployer` として入れるようにする。フォークや別のブランチからは入れない。
 5. GitHub に登録する値を表示する。
 
 ### GitHub のリポジトリ変数（秘密ではない値だけ）
@@ -96,8 +102,10 @@ PROJECT_ID=<プロジェクト ID> GITHUB_REPO=liguofeng29/toolbox bash deploy/s
 | `GCP_WORKLOAD_IDENTITY_PROVIDER` | Workload Identity 連携のプロバイダ名 | `projects/123/locations/global/workloadIdentityPools/github/providers/github-actions` |
 | `GCP_DEPLOYER_SERVICE_ACCOUNT` | デプロイ用のサービスアカウント | `github-deployer@toolbox-123456.iam.gserviceaccount.com` |
 
-- どれも、知られてもそれだけでは何もできない識別子。実際に入れるのは「このリポジトリの master で動く GitHub Actions」だけ（手順 4 の制限）。
+- どれも、知られただけでは何もできない値。実際に入れるのは「このリポジトリの master で動く GitHub Actions」だけ（手順 4 の制限）。
 - それでもリポジトリには書かず、変数として GitHub に持たせる（`.claude/rules/secrets.md`「環境ごとの設定」）。
+- **Variables タブに、名前を正確に登録する。** Secrets タブに入れたり、名前を打ち間違えたりすると、workflow に値が届かない。
+  - `GCP_DEPLOYER_SERVICE_ACCOUNT` が届かないと、`github-deployer` ではない身分でログインしてしまう。そして、コンテナの保存で「権限がない」（`artifactregistry.repositories.uploadArtifacts` denied）と失敗する。初回のデプロイで、この失敗が起きた。
 - 変数が登録されるまでは、deploy の workflow は何もせずに終わる（push のたびに失敗しないように）。
 
 ## 4. 普段の流れ
@@ -119,7 +127,7 @@ PROJECT_ID=<プロジェクト ID> GITHUB_REPO=liguofeng29/toolbox bash deploy/s
 ### WAF を付けない理由
 - ログイン・データベースがなく、利用者のデータも保存しない。WAF で守る対象がほとんどない。
 - 入力には上限がある（100,000 文字、ファイルは 1 MB）。Markdown の HTML タグは文字のまま出し、PDF の作成時に外部の URL を読まない。
-- いちばんのリスクは大量のアクセスによる料金の増加で、これは最大 1 台の制限と予算アラートで抑える（1 章）。本格的な WAF（Cloud Armor）は、ロードバランサーと合わせて**毎月 3,000 円以上**かかり、守る対象に比べて高すぎる。
+- いちばんのリスクは、大量のアクセスで料金が増えること。これは、最大 1 台の制限と予算アラートで抑える（1 章）。本格的な WAF（Cloud Armor）は、ロードバランサーと合わせて**毎月 3,000 円以上**かかり、守る対象に比べて高すぎる。
 
 ### 後から足せる方法
 | 方法 | 独自ドメイン | WAF | 費用 |
@@ -132,7 +140,7 @@ PROJECT_ID=<プロジェクト ID> GITHUB_REPO=liguofeng29/toolbox bash deploy/s
 - Cloud Run のドメインマッピング（独自ドメインを直接つなぐ機能）は、プレビュー版で Google が本番に勧めていないので使わない。
 
 ## 6. セキュリティ（誰が何をできるか）
-**コードと仕組みは誰でも見られるが、この環境にデプロイしたり変更したりできるのは、リポジトリに書き込める人（今は PO だけ）に限られる。**
+**コードと仕組みは、誰でも見られる。でも、この環境にデプロイしたり変更したりできるのは、リポジトリに書き込める人（今は PO だけ）だけ。**
 
 | やりたいこと | 他人 | PO |
 |--------------|------|----|
@@ -144,12 +152,14 @@ PROJECT_ID=<プロジェクト ID> GITHUB_REPO=liguofeng29/toolbox bash deploy/s
 
 ### 他人がデプロイできない理由（関門が 2 つある）
 1. **GitHub**: deploy が動くのは「master への push」と「手動実行」だけ。どちらもリポジトリへの書き込み権限が要る。
-2. **Google Cloud**: GitHub Actions が出す証明書には、どのリポジトリ・どのブランチで動いているかが書かれ、GitHub が署名している（偽造できない）。Google Cloud は `liguofeng29/toolbox` の master 以外を拒否するので、フォークで deploy.yml を書き換えて実行しても、プルリクエストから実行しても入れない（`deploy/setup-gcp.sh` の `--attribute-condition`）。
+2. **Google Cloud**: GitHub Actions が出す証明書には、どのリポジトリ・どのブランチで動いているかが書いてある。証明書には GitHub が署名しているので、偽物は作れない。
+   - Google Cloud は、`liguofeng29/toolbox` の master 以外を断る（`deploy/setup-gcp.sh` の `--attribute-condition`）。
+   - そのため、フォークで deploy.yml を書き換えて動かしても、プルリクエストから動かしても入れない。
 
 さらに、鍵ファイルがどこにも存在しないので、盗まれるものもない。
 
 ### 知っておくこと
-- 公開リポジトリでは、GitHub Actions の実行ログを誰でも見られる。ログにはプロジェクト ID やサービスアカウントの名前が出るが、宛先を示す名前で、それだけでは何もできない（上の関門 2 で止まる）。
+- 公開リポジトリでは、GitHub Actions の実行ログを誰でも見られる。ログには、プロジェクト ID やサービスアカウントの名前が出る。ただし、これらは宛先を示す名前で、それだけでは何もできない（上の関門 2 で止まる）。
 - 公開の URL は誰でも開けるので、大量のアクセスを受ける可能性はある。料金は最大 1 台の制限と予算アラートで抑える（1 章）。
 
 ### PO が守ること

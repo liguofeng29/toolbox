@@ -1,10 +1,6 @@
 # 開発ドキュメント
 
-## 体制
-| 役割 | 担当 | 責任 |
-|------|------|------|
-| プロダクトオーナー（PO） | ユーザー | 要求の提示、優先順位付け、設計書の承認、受け入れ判定 |
-| 開発メンバー | Claude | 設計書の作成、実装、テスト、受け入れ条件ごとの結果報告 |
+開発の進め方と、機能の状態をまとめた文書。PO と開発メンバーが読む。
 
 ## 機能一覧と状態
 全機能の状態はこの表で管理する（状態ごとにフォルダは分けない。移動のたびに参照が壊れるため）。
@@ -26,6 +22,37 @@
 | タイマー | DONE | Done（v2） | [spec.md](features/timer/spec.md) | [acceptance.md](features/timer/acceptance.md) |
 | Markdown の変換 | DONE | Done | [spec.md](features/markdown-export/spec.md) | [acceptance.md](features/markdown-export/acceptance.md) |
 
+## 開発フロー（設計書駆動）
+```mermaid
+flowchart LR
+  A[PO: 要望] --> T[backlog.md に記録]
+  T --> B[開発: 設計書 Draft]
+  B --> C{PO レビュー}
+  C -- 修正 --> B
+  C -- 承認 --> D[開発: 実装・テスト]
+  D --> E[開発: 受け入れ条件ごとに報告]
+  E --> F{PO 受け入れ}
+  F -- NG --> D
+  F -- OK --> G[Done]
+```
+
+1. **要望**: PO が、作りたいものと目的を伝える。
+   - すぐに取りかからないものは、`backlog.md` に書いておく。カテゴリ・機能・種類（新規 / エンハンス / バグ）を付ける。
+   - 取りかかるときは、新規なら `/add-feature`、エンハンス・バグなら `/fix-feature` を使う。
+2. **設計書（Draft）**: 開発メンバーが `features/_template/` を `features/<feature>/` にコピーし、`spec.md` を書く。
+   - 受け入れ条件は、確かめられる形（Given / When / Then）で書く。
+   - 取りかかった要望は、`backlog.md` から消す。
+3. **レビュー → 承認**: PO が承認したら Status を `Approved` にする。
+4. **実装**: 設計書どおりに実装する。設計を変える必要が出たら、先に設計書を更新して PO に確認する。
+5. **報告**: 受け入れ条件ごとに、確かめ方（自動テストか、人が確かめたか）と結果を `acceptance.md` に書いて、PO に伝える。
+6. **受け入れ**: PO が OK を出したら Status を `Done` にし、上の機能一覧の状態を DONE にする。
+
+## 体制
+| 役割 | 担当 | 責任 |
+|------|------|------|
+| プロダクトオーナー（PO） | ユーザー | 要求の提示、優先順位付け、設計書の承認、受け入れ判定 |
+| 開発メンバー | Claude | 設計書の作成、実装、テスト、受け入れ条件ごとの結果報告 |
+
 ## フォルダ構成
 ```
 doc/
@@ -41,27 +68,6 @@ doc/
         └── images/          確認時のスクリーンショットなど（必要になったら作る）
 ```
 
-## 開発フロー（設計書駆動）
-```mermaid
-flowchart LR
-  A[PO: 要望] --> T[backlog.md に記録]
-  T --> B[開発: 設計書 Draft]
-  B --> C{PO レビュー}
-  C -- 修正 --> B
-  C -- 承認 --> D[開発: 実装・テスト]
-  D --> E[開発: 受け入れ条件ごとに報告]
-  E --> F{PO 受け入れ}
-  F -- NG --> D
-  F -- OK --> G[Done]
-```
-
-1. **要望**: PO が作りたいもの・目的を伝える。すぐ着手しないものは `backlog.md` に、カテゴリ・機能・種類（新規 / エンハンス / バグ）を付けて記録する。新規は `/add-feature`、エンハンス・バグは `/fix-feature` で着手する。
-2. **設計書（Draft）**: 開発メンバーが `features/_template/` を `features/<feature>/` にコピーし、`spec.md` を書く。受け入れ条件は検証できる形（Given / When / Then）で書く。着手した要望は `backlog.md` から消す。
-3. **レビュー → 承認**: PO が承認したら Status を `Approved` にする。
-4. **実装**: 設計書どおりに実装する。設計を変える必要が出たら、先に設計書を更新して PO に確認する。
-5. **報告**: 受け入れ条件ごとに、自動テストか手動確認かと、その結果を `acceptance.md` に記録して報告する。
-6. **受け入れ**: PO が OK を出したら Status を `Done` にし、上の機能一覧の状態を DONE にする。
-
 ## その他のドキュメント
-- [architecture.md](architecture.md) — 全体設計（技術スタック・パッケージ構成・非機能要件・CSS とロギングの方針）
+- [architecture.md](architecture.md) — 全体設計（技術スタック・パッケージ構成・非機能要件・CSS とログの方針）
 - [deployment.md](deployment.md) — デプロイ（Google Cloud Run。料金・構成・初回の準備・公開のしかた・セキュリティ）
