@@ -1,16 +1,16 @@
 # 全体設計
 
 ## 技術スタック
-| 項目 | 使っているもの |
+| 種類 | 使っているもの |
 |------|----------------|
 | 言語 | Java 21 |
-| フレームワーク | Spring Boot 4.2（Spring MVC） |
-| 画面 | Thymeleaf（サーバーで HTML を作る） |
-| CSS | Pico CSS 2（WebJars で入れる）＋ 画面ごとの少しの CSS（`static/css/app.css`） |
-| ログ | SLF4J + Logback（Spring Boot の標準） |
-| ビルド | Gradle（wrapper 同梱） |
-| 整形 | Spotless + google-java-format |
-| テスト | JUnit 5 / AssertJ / MockMvc |
+| プロジェクト管理ツール | Gradle |
+| Web フレームワーク | Spring Boot 4.2 |
+| テンプレートエンジン | Thymeleaf |
+| CSS フレームワーク | Pico CSS 2（WebJars で入れる）＋ 画面ごとの少しの CSS（`static/css/app.css`） |
+| ログのライブラリ | SLF4J + Logback（Spring Boot の標準） |
+| コードの整形ツール | Spotless + google-java-format |
+| テストフレームワーク | JUnit 5 / AssertJ / MockMvc |
 | 実行環境 | Google Cloud Run（コンテナ。詳しくは [deployment.md](deployment.md)） |
 
 ### 方針

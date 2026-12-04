@@ -9,13 +9,14 @@
 **AI 駆動開発の学習**が目的です。PO（人間）と開発メンバー（Claude）の 2 人で、設計書を先に書いてから作っています。
 
 ## 技術スタック
-| 項目 | 使っているもの |
+| 種類 | 使っているもの |
 |------|----------------|
 | 言語 | Java 21 |
-| フレームワーク | Spring Boot 4.2（Spring MVC） |
-| 画面 | Thymeleaf（サーバーで HTML を作る）＋ Pico CSS |
-| ビルド | Gradle（wrapper 同梱） |
-| テスト | JUnit 5 / AssertJ / MockMvc |
+| プロジェクト管理ツール | Gradle |
+| Web フレームワーク | Spring Boot 4.2 |
+| テンプレートエンジン | Thymeleaf |
+| CSS フレームワーク | Pico CSS |
+| テストフレームワーク | JUnit 5 / AssertJ / MockMvc |
 | 実行環境 | Google Cloud Run（[doc/deployment.md](doc/deployment.md)） |
 
 ## 全体の仕組み
